@@ -1,0 +1,3656 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title> </title>
+
+<script src="site_libs/header-attrs-2.29/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/readable.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<link href="site_libs/highlightjs-9.12.0/textmate.css" rel="stylesheet" />
+<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html"><p style="color:darkgreen;font-weight:bold;font-size:20px">Biodiversity and Ecoinformatics Group</p></a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        <li>
+  <a href="index.html">HOME</a>
+</li>
+<li>
+  <a href="people.html">TEAM</a>
+</li>
+<li>
+  <a href="research.html">RESEARCH</a>
+</li>
+<li>
+  <a href="publications.html">PUBLICATIONS</a>
+</li>
+<li>
+  <a href="teach.html">TEACHING</a>
+</li>
+<li>
+  <a href="gallery.html">GALLERY</a>
+</li>
+<li>
+  <a href="opportunities.html">JOIN THE LAB</a>
+</li>
+<li>
+  <a href="cn.html">中文</a>
+</li>
+<li>
+  <a href="library.html">LIBRARY</a>
+</li>
+<li>
+  <a href="Data.html">DATA</a>
+</li>
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore"> </h1>
+
+</div>
+
+
+<span id="id" class="class" width="30%" height="30%"><img
+src="Pictures/GoogleScholar_wordcloud_Jian.png" /></span>
+<div style="text-align: right">
+<em>Generated using <a href="https://scholargoggler.com/">“Scholar
+Googler”</a> on March 10th, 2024</em>
+</div>
+<hr>
+<div id="peer-reviewed-papers-in-english-journals"
+class="section level3">
+<h3>Peer-reviewed Papers in English Journals</h3>
+<p>See also: <a
+href="https://scholar.google.com/citations?user=z4oGroQAAAAJ&amp;hl=en">Google
+Scholar</a>; <a
+href="https://www.researchgate.net/profile/Jian-Zhang-43">ResearchGate</a>;
+<a href="https://orcid.org/0000-0003-0589-6267">ORCID</a>; <a
+href="https://www.webofscience.com/wos/author/record/JAN-8204-2023">ResearchID</a></p>
+<p><code>*</code>: Corresponding author; <code>#</code>: Students or
+postdocs in this lab; <code>†</code>: Co-first authors.</p>
+<script type='text/javascript' src='https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js'></script>
+<script async src="https://badge.dimensions.ai/badge.js" charset="utf-8"></script>
+<ol reversed>
+<div id="section" class="section level4">
+<h4>2026</h4>
+<div class="row">
+<div class="col-md-10">
+<li>
+Wang, X.<code>#</code>, Chen, Y., Chen, Y.X., Ding, Y., Fang, S., Hao,
+Z. He, Z., Hu, G., Jia, S., Li, B., Lin, F., Liu, J., Liu, L., Luo, Y.,
+Luo, Y., Shen, Y., Song, H., Song, K., Tian, Z., Xing, D., Yang, Q.,
+Yang, X., Yang, Y., Yuan, Z., Yuan, Z., Zhang, Q., Zhang, Z.C., Zhang,
+Z.H., <strong>Zhang, J.<code>*</code></strong>. Plant community data
+along elevational gradients in China’s 17 mountains.
+<strong><em>Scientific Data</em></strong>, 13: 100 <a
+href="https://doi.org/10.1038/s41597-025-06414-6">doi:10.1038/s41597-025-06414-6</a>.
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1038/s41597-025-06414-6"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1038/s41597-025-06414-6"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Shang, X.<code>#</code>, Yan, E.R., <strong>Zhang,
+J.<code>*</code></strong>. Small-island effect is detected for both
+native and non-native seed plants in the largest archipelago of China.
+<strong><em>Frontiers of Biogeography</em></strong>, 19: e168932 <a
+href="https://doi.org/10.21425/fob.19.168932">doi:10.21425/fob.19.168932</a>.
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.21425/fob.19.168932"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.21425/fob.19.168932"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<p><br></p>
+<div id="section-1" class="section level4">
+<h4>2025</h4>
+<div class="row">
+<div class="col-md-10">
+<li>
+Yang, X.<code>#</code>, Angert, A.L., Zuidema, P.A., Santos, G.S., Lyu,
+S., Bialic-Murphy, L., <strong>Zhang, J.<code>*</code></strong>.
+Coexistence of tropical forest tree species along the demographic
+buffering spectrum. <strong><em>Global Change Biology</em></strong>,
+31(6):e70310 <a
+href="https://doi.org/10.1111/gcb.70310">doi:10.1111/gcb.70310</a>.
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1111/gcb.70310"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__" data-doi="10.1111/gcb.70310"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Wu, Y.R.<code>#</code>, Li, J.Y.<code>#</code>, <strong>Zhang,
+J.<code>*</code></strong>. Montane Plants in a Changing World:
+Vulnerability and Conservation Insights From African Mountains (Invited
+Commentary). <strong><em>Global Change Biology</em></strong>,
+31(12):e70640 <a
+href="https://doi.org/10.1111/gcb.70640">doi:10.1111/gcb.70640</a>.
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1111/gcb.70640"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__" data-doi="10.1111/gcb.70640"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Chen, J.<code>#</code>, Jucker, T., Wang, X., Fischer, F., Zhang, B.,
+Zhang, Z., Hu, J, Yang, Q, Wang, X., Liu, Y., Zhang, M., Lian, J., Ye,
+W., Li, B., Chu, C., Liang, X., <strong>Zhang,
+J.<code>*</code></strong>. Scale-dependent controls on forest gaps
+shaped by large trees and topographic heterogeneity.
+<strong><em>Ecological Applications</em></strong>,35(6):e70109 <a
+href="https://doi.org/10.1002/eap.70109">doi:10.1002/eap.70109</a>.
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1002/eap.70109"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__" data-doi="10.1002/eap.70109"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Zhang, Z.<code>#†</code>, Wang, F.<code>#†</code>, Wang,
+X.<code>#</code>, Sun, M.<code>#</code>, Zheng, P.<code>#</code>, Zhao,
+J.<code>#</code>, Chen, J.<code>#</code>, Guan, M.<code>#</code>, Liu,
+P.<code>#</code>, Shang, X.<code>#</code>, Lu, Y.<code>#</code>, Yang,
+Q., Song, Q., Chen, L. Zhong, Q., <strong>Zhang,
+J.<code>*</code></strong>. Biogeographic affinity partly shapes woody
+plant diversity along an elevational gradient in subtropical forests.
+<strong><em>Plant Diversity</em></strong>, 47(5):784-792 <a
+href="https://doi.org/10.1016/j.pld.2025.06.004">doi:10.1016/j.pld.2025.06.004</a>.
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1016/j.pld.2025.06.004"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1016/j.pld.2025.06.004"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Ma, S.<code>#</code>, Chen, S., Ding, Y., He, Z., Hu, G., Liu, J., Luo,
+Y., Song, K., Yang, Y., Huang, X., Gao, M., Liu, L., Chen, B., He, X.,
+Lu, X., Lv, B., Ma, L., Meng, Y., Tian, Z., Zhang, H., Zhang, X., Zhang,
+Y., Zhang, Z., <strong>Li, S.<code>*</code></strong>, <strong>Zhang,
+J.<code>*</code></strong>. What controls forest litter decomposition? A
+coordinated distributed teabag experiment across ten mountains.
+<strong><em>Ecography</em></strong> <a
+href="https://doi.org/10.1111/ecog.07339">doi:10.1111/ecog.07339</a>.
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1111/ecog.07339"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1111/ecog.07339" data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Ahmad, M., Luo, Y.H., Rathee, S., Spicer, R.A., <strong>Zhang,
+J.</strong>, Wambulwa, M., Zhu, G., Cadotte, M.W., Wu, Z., Khan, S.M.,
+Maity, D., Li, D., Liu, J. Multifaceted plant diversity patterns across
+the Himalaya: Status and outlook. <strong><em>Plant
+Diversity</em></strong>, 47(4): 529-543 <a
+href="https://doi.org/10.1016/j.pld.2025.04.003">10.1016/j.pld.2025.04.003</a>.
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1016/j.pld.2025.04.003"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1016/j.pld.2025.04.003"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Li, W., Wang, J., Sun, H., Wei,N., Yan, L., <strong>Zhang, J.</strong>,
+Xia, J.<code>*</code>. Faster soil carbon aging with depth at higher
+elevations in a subtropical forest. <strong><em>Global Biogeochemical
+Cycles</em></strong>, 39(10):e2025GB008633 <a
+href="https://doi.org/10.1029/2025GB008633">doi:10.1029/2025GB008633</a>.
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1029/2025GB008633"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1029/2025GB008633" data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Wang, J., Dai, Z., Kasprzyk, T., Yao, X., Hagborg, A., Söderström, L.,
+<strong>Zhang, J.</strong>, Vanderpoorten, A., Collart, F. Inversion of
+the latitudinal diversity gradient at high taxonomic level in liverworts
+revealed by a phylogenetically deconstructive approach.
+<strong><em>Annals of Botany</em></strong>, 136:451-472 <a
+href="https://doi.org/10.1093/aob/mcaf051">doi:10.1093/aob/mcaf051</a>.
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1093/aob/mcaf051"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1093/aob/mcaf051" data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Wu, Z., Zohner, C.M., Zhou, Y., Crowther, T.W., Wang, H., Wang, Y.,
+Peñuelas, J., Gong, Y., <strong>Zhang, J.</strong>, Zou, Y., Van den
+Hoogen, J., Fu, Y.S.<code>*</code>. Tree species composition governs
+urban phenological responses to warming. <strong><em>Nature
+Communications</em></strong>, 16: 3696 <a
+href="https://doi.org/10.1038/s41467-025-58927-8">doi:10.1038/s41467-025-58927-8</a>.
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1038/s41467-025-58927-8"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1038/s41467-025-58927-8"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Chen, L., Münzbergová, Z., Feng, Y., Jiang, L., <strong>Zhang,
+J.</strong>, Ding, Y., Long, W., Chen, Y., Feng, J., Liu,
+L.<code>*</code>. Dry conditions and low plant diversity increase foliar
+disease occurrence along a tropical montane elevational gradient.
+<strong><em>Forest Ecology and Management</em></strong>, 597:123071 <a
+href="https://doi.org/10.1016/j.foreco.2025.123071">doi:10.1016/j.foreco.2025.123071</a>.
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1016/j.foreco.2025.123071"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1016/j.foreco.2025.123071"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+<strong>Zhang, J.<code>*</code></strong>, Qian, H., Wang, X. An online
+version and some updates of R package U.Taxonstand for standardizing
+scientific names in plant and animal species. <strong><em>Plant
+Diversity</em></strong>, 47(1): 166-168 <a
+href="https://doi.org/10.1016/j.pld.2024.09.005">doi:10.1016/j.pld.2024.09.005</a>.
+<a href="https://ecoinfor.shinyapps.io/UTaxonstandOnline/">U.Taxonstand
+Online</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1016/j.pld.2024.09.005"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1016/j.pld.2024.09.005"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Dai, Z., Yang, Y., Wang, Y., Zhuang, L., Zhu, M., <strong>Zhang,
+J.</strong><code>*</code>, Wang, J.<code>*</code> Monitoring the Growth
+and Habitat Shifts of Epiphyllous Liverworts in Subtropical Forests of
+China. <strong><em>Ecology and Evolution</em></strong>, 15: e71442 <a
+href="https://doi.org/10.1002/ece3.71442">doi:10.1002/ece3.71442</a>.
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1002/ece3.71442"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1002/ece3.71442" data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Wang, Y., Guo, K., Liu, R., Hasigerili, Zheng, M., Gao, Y., Zhao, M.,
+<strong>Zhang, J.</strong>, Guo, W.<code>*</code> Similar alpha yet
+varied beta functional diversities between invasive and native plant
+species along an elevational gradient.
+<strong><em>NeoBiota</em></strong>, 99: 1-18 <a
+href="https://doi.org/10.3897/neobiota.99.143495">doi:10.3897/neobiota.99.143495</a>.
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.3897/neobiota.99.143495"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.3897/neobiota.99.143495"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Liu, L., Zhang, Z., Wang, M., Wang, X., Zhang, R., Li, J.,
+<strong>Zhang, J.<code>*</code></strong>. Assembly processes underlying
+biotic homogenization of soil microbial communities in an urban
+ecosystem. <strong><em>Land Degradation &amp; Development</em></strong>,
+36(6): 1915-1927 <a
+href="https://doi.org/10.1002/ldr.5471">doi:10.1002/ldr.5471</a>.
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1002/ldr.5471"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__" data-doi="10.1002/ldr.5471"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Guo, Q.<code>*</code>, Qian, H., <strong>Zhang, J.</strong>, Wang, D.,
+Ripple, W.J. Applying Bergmann’s Rule to Species Conservation Planning.
+<strong><em>Integrative Conservation</em></strong>, 4(2): 120-125 <a
+href="https://doi.org/10.1002/inc3.70016">doi:10.1002/inc3.70016</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1002/inc3.70016"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1002/inc3.70016" data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Dai, Z., Xing, S., Gradstein, S., …, <strong>Zhang,
+J.<code>*</code></strong>, <strong>Wang, J.<code>*</code></strong>.
+Forest Microclimate as a Driver of Epiphytic Bryophyte Diversity Along a
+Subtropical Elevational Gradient. <strong><em>Journal of
+Biogeography</em></strong>, 52(3): 587-598 <a
+href="https://doi.org/10.1111/jbi.15054">doi:10.1111/jbi.15054</a>.
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1111/jbi.15054"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__" data-doi="10.1111/jbi.15054"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Wang, J., Qian, H., Dai, Z., <strong>Zhang, J.</strong>, Kessler, M.
+Geographic and ecological effects on species richness of liverworts
+worldwide. <strong><em>Ecography</em></strong>, 2: e07277 <a
+href="https://doi.org/10.1111/ecog.07277">doi:10.1111/ecog.07277</a>.
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1111/ecog.07277"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1111/ecog.07277" data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Qian, H.<code>*</code>, <strong>Zhang, J.</strong> Phylogenetic
+diversity and dispersion of angiosperms in plant communities along an
+elevational gradient in the western United States. <strong><em>Journal
+of Biogeography</em></strong>, 52(2): 495-504 <a
+href="https://doi.org/10.1111/jbi.15053">doi:10.1111/jbi.15053</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1111/jbi.15053"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__" data-doi="10.1111/jbi.15053"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Zhang, R., Huang, J., Liu, Y., Wang, X., Li, Y., Zeng, Y., Liu, P.,
+Wang, X., Zhang, Z., <strong>Zhang, J.</strong>, Ding, X.<code>*</code>
+Unveiling Scale-Dependent Elevational Patterns and Drivers of Tree β
+Diversity on a Subtropical Mountain Using Sentinel-2 Remote Sensing
+Data. <strong><em>Forests</em></strong>, 16(6): 917 <a
+href="https://doi.org/10.3390/f16060917">doi:10.3390/f16060917</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.3390/f16060917"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__" data-doi="10.3390/f16060917"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Ma, Z., Di, M., Hu, T., Wang, X.<code>*</code>, <strong>Zhang,
+J.</strong>, He, Z.<code>*</code>. Visible-NIR hyperspectral imaging
+based on characteristic spectral distillation used for species
+identification of similar crickets. <strong><em>Optics &amp; Laser
+Technology</em></strong>, 183: 112420 <a
+href="https://doi.org/10.1016/j.optlastec.2025.112420">doi:10.1016/j.optlastec.2025.112420</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1016/j.optlastec.2025.112420"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1016/j.optlastec.2025.112420"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Xu, K., Li, J., <strong>Zhang, J.</strong>, Xing, D., <strong>He,
+F.<code>*</code></strong>. How many trees are there in the North
+American boreal forest? <strong><em>Ecography</em></strong>, 2025(8):
+e07677 <a
+href="https://doi.org/10.1002/ecog.07677">doi:10.1002/ecog.07677</a>.
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1002/ecog.07677"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1002/ecog.07677" data-style="small_rectangle"></span></p>
+</div>
+</div>
+<p><br></p>
+<div id="section-2" class="section level4">
+<h4>2024</h4>
+<div class="row">
+<div class="col-md-10">
+<li>
+Wang, X.R.<code>#</code>, Chen, L., Zhang, H.<code>#</code>, Liu,
+P.<code>#</code>, Shang, X.<code>#</code>, Wang, F.<code>#</code>,
+Zhang, Z., Zhao, J.<code>#</code>, Sun, M.<code>#</code>, Chen,
+J.<code>#</code>, <strong>Zhang, J.<code>*</code></strong>. Insect
+herbivory on woody broadleaf seedlings along a subtropical elevational
+gradient supports the resource concentration hypothesis.
+<strong><em>American Journal of Botany</em></strong>, 111(6): e16355 <a
+href="https://doi.org/10.1002/ajb2.16355">doi:10.1002/ajb2.16355</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1002/ajb2.16355"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1002/ajb2.16355" data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Song, K., <strong>Zhang, J.</strong>, Yan, E., Wang, X., Song,
+Y.<code>*</code>. EcoFloVCS: An eco-physiognomic-floristic vegetation
+classification system. <strong><em>Applied Vegetation
+Science</em></strong>, 27(4): e70005 <a
+href="https://doi.org/10.1111/avsc.70005">doi:10.1111/avsc.70005</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1111/avsc.70005"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1111/avsc.70005" data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Guo, Q.<code>*</code>, Qian, H., Liu, P., <strong>Zhang, J.</strong>
+Bergmann’s rule in global terrestrial vertebrates.
+<strong><em>Biological Journal of the Linnean Society</em></strong>,
+143: blae092 <a
+href="https://doi.org/10.1093/biolinnean/blae092">doi:10.1093/biolinnean/blae092</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1093/biolinnean/blae092"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1093/biolinnean/blae092"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Wang, X.<code>†,*</code>, Ma, Z.<code>†</code>, Xing, Y., Peng, T., Dun,
+X.<code>*</code>, He, Z., <strong>Zhang, J.</strong>, Cheng, X. Rapid
+species discrimination of similar insects using hyperspectral imaging
+and lightweight edge artificial intelligence. <strong><em>Royal Society
+Open Science</em></strong>, 11: 240485 <a
+href="https://doi.org/10.1098/rsos.240485">doi:10.1098/rsos.240485</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1098/rsos.240485"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1098/rsos.240485" data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Ding, Y., Ma, R., Zhang, R., Zhang H., <strong>Zhang, J.</strong>, Li,
+S., Zhang, S.<code>*</code> Increased antibiotic resistance gene
+abundance linked to intensive bacterial competition in the phyllosphere
+across an elevational gradient. <strong><em>Environmental Microbiology
+Reports</em></strong>, 16: e70042 <a
+href="https://doi.org/10.1111/1758-2229.70042">doi:10.1111/1758-2229.70042</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1111/1758-2229.70042"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1111/1758-2229.70042"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Yao, X., Dai, Z., Wang, Y., <strong>Zhang, J.</strong>, Wang,
+J.<code>*</code> What Determines the Probability of Discovering a
+Species? A Study of the Completeness of Bryophyte Inventories in
+Tianmushan National Nature Reserve (Zhejiang, China).
+<strong><em>Ecology and Evolution</em></strong> <a
+href="https://doi.org/10.1002/ece3.70593">doi:10.1002/ece3.70593</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1002/ece3.70593"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1002/ece3.70593" data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Xie, Z., Lux, J., Wu, Y., Sun, X.<code>*</code>, Chen, T., Zhu, J.,
+<strong>Zhang, J.</strong>, Wu, D.<code>*</code>, Scheu, S.
+Intraspecific variability and species turnover drive variations in
+Collembola body size along a temperate-boreal elevation gradient.
+<strong><em>Geoderma</em></strong>, 441: 116731 <a
+href="https://doi.org/10.1016/j.geoderma.2023.116731">doi:10.1016/j.geoderma.2023.116731</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1016/j.geoderma.2023.116731"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1016/j.geoderma.2023.116731"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Guo, Q.<code>*</code>, Qian, H., <strong>Zhang, J.</strong> The
+relationships between species age and range size. <strong><em>Journal of
+Biogeography</em></strong> <a
+href="https://doi.org/10.1111/jbi.14809">doi:10.1111/jbi.14809</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1111/jbi.14809"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__" data-doi="10.1111/jbi.14809"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Guo, Q., Qian, H., Liu, P.C.<code>#</code>, <strong>Zhang,
+J.</strong><code>*</code> Macroecological correlates of richness, body
+size, and species range size in terrestrial vertebrates across the
+world. <strong><em>Frontiers of Biogeography</em></strong>, 16(1) <a
+href="https://doi.org/10.21425/F5FBG61729">doi:10.21425/F5FBG61729</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.21425/F5FBG61729"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.21425/F5FBG61729" data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Qian, H.<code>*</code>, Mishler, B., Qian, S., <strong>Zhang,
+J.</strong> Patterns and drivers of taxonomic and phylogenetic endemism
+in regional fern floras across the world. <strong><em>Biological
+Conservation</em></strong>, 291: 110506 <a
+href="https://doi.org/10.1016/j.biocon.2024.110506">doi:10.1016/j.biocon.2024.110506</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1016/j.biocon.2024.110506"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1016/j.biocon.2024.110506"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Qian, H.<code>*</code>, Mishler, B., <strong>Zhang, J.</strong>, Qian,
+S. Global patterns and ecological drivers of taxonomic and phylogenetic
+endemism in angiosperm genera. <strong><em>Plant Diversity</em></strong>
+<a
+href="https://doi.org/10.1016/j.pld.2023.11.004">doi:10.1016/j.pld.2023.11.004</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1016/j.pld.2023.11.004"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1016/j.pld.2023.11.004"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Qian, H.<code>*</code>, Qian, S.<code>*</code>, <strong>Zhang,
+J.</strong>, Mishler, B.<code>*</code>. Effects of climate and
+environmental heterogeneity on the phylogenetic structure of regional
+angiosperm floras worldwide <strong><em>Nature
+Communications</em></strong> <a
+href="https://doi.org/10.1038/s41467-024-45155-9">doi:10.1038/s41467-024-45155-9</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1038/s41467-024-45155-9"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1038/s41467-024-45155-9"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Qian, H.<code>*</code>,Mishler, B., <strong>Zhang, J.</strong>, Yi Jin,
+Meichen Jiang. Evolutionary causes of global patterns of species
+richness in regional fern floras across the world <strong><em>Journal of
+Biogeography</em></strong> <a
+href="https://doi.org/10.1111/jbi.14835">doi:10.1111/jbi.14835</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1111/jbi.14835"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__" data-doi="10.1111/jbi.14835"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Dai, X., Liang, X.L.<code>*</code>, Qi, H., Chen, J., Wang, X., Wang,
+X., Zhang, Q., <strong>Zhang, J.</strong> Automated registration of
+terrestrial point clouds through ground overlapping searching in
+forests. <strong><em>IEEE Transactions on Geoscience and Remote
+Sensing</em></strong>, 62: 5707413 <a
+href="https://doi.org/10.1109/TGRS.2024.3471792">doi:10.1109/TGRS.2024.3471792</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1109/TGRS.2024.3471792"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1109/TGRS.2024.3471792"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Wang, X., Liang, X.L.<code>*</code>, Campos, M., <strong>Zhang,
+J.</strong>, Wang, Y. Benchmarking of Laser-Based Simultaneous
+Localization and Mapping Methods in Forest Environments.
+<strong><em>IEEE Transactions on Geoscience and Remote
+Sensing</em></strong>, 62:5706221 <a
+href="https://doi.org/10.1109/TGRS.2024.3439438">doi:10.1109/TGRS.2024.3439438</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1109/TGRS.2024.3439438"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1109/TGRS.2024.3439438"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<p><br></p>
+<div id="section-3" class="section level4">
+<h4>2023</h4>
+<div class="row">
+<div class="col-md-10">
+<li>
+Chen, J.<code>#</code>, Li, W., Junker, T., Da, H., Zhang, Z., Hu, J.,
+Yang, Q., Wang, X., Qin, Y., Shen, G., Shu, L., <strong>Zhang,
+J.<code>*</code></strong>. Detecting forest canopy gaps using UAV RGB
+imagery in a species-rich subtropical forest. <strong><em>Remote Sensing
+in Ecology and Conservation</em></strong>, 9(5): 671-686 <a
+href="https://doi.org/10.1002/rse2.336">doi:10.1002/rse2.336</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1002/rse2.336"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__" data-doi="10.1002/rse2.336"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Qian, H., Kessler, M., <strong>Zhang, J.</strong>, Jin, Y., Soltis,
+D.E., Qian, S., Zhou, Y.D., Soltis, P.S. Angiosperm phylogenetic
+diversity is lower in Africa than South America. <strong><em>Science
+Advances</em></strong>, 9(46): eadj1022 <a
+href="https://doi.org/10.1126/sciadv.adj1022">doi:10.1126/sciadv.adj1022</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1126/sciadv.adj1022"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1126/sciadv.adj1022"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+<strong>Zhang, J.<code>*</code></strong>, Qian, H.<code>*</code> <a
+href="https://github.com/ecoinfor/U.Taxonstand">U.Taxonstand</a>: An R
+package for standardizing scientific names of plants and animals.
+<strong><em>Plant Diversity</em></strong>, 45(1): 1-5 <a
+href="https://doi.org/10.1016/j.pld.2022.09.001">doi:10.1016/j.pld.2022.09.001</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1016/j.pld.2022.09.001"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1016/j.pld.2022.09.001"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Xing, D.<code>*</code>, <strong>Zhang, J.</strong>, He, F. Comment on
+“Interspecific competition limits bird species’ ranges in tropical
+mountains.” <strong><em>Science</em></strong>, 379(6630), eade2109 <a
+href="https://doi.org/10.1126/science.ade2109">doi:10.1126/science.ade2109</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1126/science.ade2109"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1126/science.ade2109"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Liu, L.<code>#</code>, Zhang, Z., Wang, X., Zhang, R., Wang, M.,
+Wurzburger, N., Li, J., <strong>Zhang, J.<code>*</code></strong>.
+Urbanization reduces soil microbial network complexity and stability in
+the megacity of Shanghai. <strong><em>Science of Total
+Environment</em></strong>, 893: 164915 <a
+href="https://doi.org/10.1016/j.scitotenv.2023.164915">doi:10.1016/j.scitotenv.2023.164915</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1016/j.scitotenv.2023.164915"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1016/j.scitotenv.2023.164915"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Jiang, M.<code>#</code>, Kong, J.<code>#</code>, Zhang, Z., Hu, J., Qin,
+Y., Shang, K., Zhao, M., <strong>Zhang, J.<code>*</code></strong>.
+Seeing Trees from Drones: The Role of Leaf Phenology Transition in
+Mapping Species Distribution in Species-Rich Montane Forests.
+<strong><em>Forests</em></strong>, 14(5): 908 <a
+href="https://doi.org/10.3390/f14050908">doi:10.3390/f14050908</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.3390/f14050908"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__" data-doi="10.3390/f14050908"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Qian, H.<code>*</code>, Kessler, M., <strong>Zhang, J.</strong>, Jin,
+Y., Jiang, M. Global patterns and climatic determinants of phylogenetic
+structure of regional fern floras. <strong><em>New
+Phytologist</em></strong>, 239(1): 415-428 <a
+href="https://doi.org/10.1111/nph.18920">doi:10.1111/nph.18920</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1111/nph.18920"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__" data-doi="10.1111/nph.18920"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Qian, H.<code>*</code>, <strong>Zhang, J.</strong>, Jin, Y., Deng, T.
+Effects of evolutionary history on assembly of flowering plants in
+regions across Africa. <strong><em>Ecography</em></strong>, 2023(9):
+e06775 <a
+href="https://doi.org/10.1111/ecog.06775">doi:10.1111/ecog.06775</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1111/ecog.06775"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1111/ecog.06775" data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Feng, Y., Wang, J., <strong>Zhang, J.</strong>, Qi, X., Long, W., Ding,
+Y., Liu, L. Soil microbes support Janzen’s mountain passes hypothesis:
+the role of local-scale climate variability along a tropical montane
+gradient. <strong><em>Frontiers in Microbiology</em></strong>, 14 <a
+href="https://doi.org/10.3389/fmicb.2023.1135116">doi:10.3389/fmicb.2023.1135116</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.3389/fmicb.2023.1135116"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.3389/fmicb.2023.1135116"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Dai, Z., <strong>Zhang, J.</strong>, Wang, J.<code>*</code> The ability
+of bryophytes to track areas of suitable climate depends on their
+habitat preferences. <strong><em>Journal of Systematics and
+Evolution</em></strong>, 61(1): 227-229 <a
+href="https://doi.org/10.1111/jse.12832">doi:10.1111/jse.12832</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1111/jse.12832"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__" data-doi="10.1111/jse.12832"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Yang, J., Zhang, M., <strong>Zhang, J.</strong>, Lu, H., Hauer, R.J.
+Allometric growth of common urban tree species in Qingdao city of
+eastern China. <strong><em>Forests</em></strong>, 14: 472 <a
+href="https://doi.org/10.3390/f14030472">doi:10.3390/f14030472</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.3390/f14030472"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__" data-doi="10.3390/f14030472"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Hasigerili, Guo, K., Zheng, M., …, <strong>Zhang, J.</strong>, Guo,
+W.<code>*</code> Intraspecific variations of adaptive strategies of
+native and invasive plant species along an elevational gradient.
+<strong><em>Flora</em></strong>, 304: 152297 <a
+href="https://doi.org/10.1016/j.flora.2023.152297">doi:10.1016/j.flora.2023.152297</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1016/j.flora.2023.152297"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1016/j.flora.2023.152297"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Liu, Y., …, <strong>Zhang, J.</strong>, Xing, D.<code>*</code> Remote
+sensing of subtropical tree diversity: the underappreciated roles of the
+practical definition of forest canopy and phenological variation.
+<strong><em>Forest Ecosystems</em></strong>, 10: 100122 <a
+href="https://doi.org/10.1016/j.fecs.2023.100122">doi:10.1016/j.fecs.2023.100122</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1016/j.fecs.2023.100122"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1016/j.fecs.2023.100122"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Guo, Q.<code>*</code>, Qian, H., <strong>Zhang, J.</strong> Does
+regional species diversity resist biotic invasions? <strong><em>Plant
+Diversity</em></strong>, 45(3): 353-357 <a
+href="https://doi.org/10.1016/j.pld.2022.09.004">doi:10.1016/j.pld.2022.09.004</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1016/j.pld.2022.09.004"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1016/j.pld.2022.09.004"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Qian, H.<code>*</code>, <strong>Zhang, J.</strong>, Jiang, M. Global
+patterns of taxonomic and phylogenetic diversity of flowering plants:
+Biodiversity hotspots and coldspots. <strong><em>Plant
+Diversity</em></strong>, 45(3): 265-271 <a
+href="https://doi.org/10.1016/j.pld.2023.01.009">doi:10.1016/j.pld.2023.01.009</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1016/j.pld.2023.01.009"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1016/j.pld.2023.01.009"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Wang, X., Morin, X., <strong>Zhang, J.</strong>, Chen, G., Mao, L.,
+Chen, Y., Song, Z., Du, Y.<code>*</code>, Ma, K. Geographical patterns
+and determinants in plant reproductive phenology duration.
+<strong><em>Frontiers in Plant Science</em></strong>, 14: 1199316 <a
+href="https://doi.org/10.3389/fpls.2023.1199316">doi:10.3389/fpls.2023.1199316</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.3389/fpls.2023.1199316"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.3389/fpls.2023.1199316"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<p><br></p>
+<div id="section-4" class="section level4">
+<h4>2022</h4>
+<div class="row">
+<div class="col-md-10">
+<li>
+Yang, X.<code>#</code>, Angert, A.L., Zuidema, P.A., He, F., Huang, S.,
+Li, S.Z., Li, S.L., Chardon, N.I., <strong>Zhang,
+J.<code>*</code></strong> The role of demographic compensation in
+stabilizing marginal tree populations in North America.
+<strong><em>Ecology Letters</em></strong> 25(7):1676-1689 <a
+href="https://doi.org/10.1111/ELE.14028">doi:10.1111/ELE.14028</a>
+【Media/媒体报道：<a
+href="https://news.sciencenet.cn/htmlnews/2022/5/479778.shtm">科学网</a>、<a
+href="https://mp.weixin.qq.com/s/JvUkovcgs1HhHTMgik-R0g">华东师大</a>】
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1111/ELE.14028"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__" data-doi="10.1111/ELE.14028"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Ma, L.<code>#</code>, Liu, L.<code>#</code>, Lu, Y.<code>#</code>, Chen,
+L., Zhang, Z.<code>#</code>, Zhang, H.<code>#</code>, Wang,
+X.<code>#</code>, Shu, L.<code>#</code>, Yang, Q., Song, Q., Peng, Q.,
+Yu, Z., <strong>Zhang, J.<code>*</code></strong> When microclimates meet
+soil microbes: soil temperature mediates soil microbial diversity along
+an elevational gradient in subtropical forests. <strong><em>Soil Biology
+and Biochemistry</em></strong> 166: 108566 <a
+href="https://doi.org/10.1016/j.soilbio.2022.108566">doi:10.1016/j.soilbio.2022.108566</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1016/j.soilbio.2022.108566"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1016/j.soilbio.2022.108566"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+<strong>Zhang, J.<code>*</code></strong>, Zhang, Z.<code>#</code>, Lutz,
+J.A., Chu, C., Hu, J., Shen, G.C., Li, B., Yang, Q., Lian, J., Zhang,
+M., Wang, X., Ye, W., He, F. Drone-acquired data reveal the importance
+of forest canopy structure in predicting tree diversity.
+<strong><em>Forest Ecology and Management</em></strong> 505: 119945 <a
+href="https://doi.org/10.1016/j.foreco.2021.119945">doi:10.1016/j.foreco.2021.119945</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1016/j.foreco.2021.119945"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1016/j.foreco.2021.119945"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Liu, L.<code>#</code>, Barberán, A., Gao, C., Zhang, Z., Wang, M.,
+Wurzburger, N., Wang, X.<code>#</code>, Zhang, R.<code>#</code>,
+<strong>Li, J.X.<code>*</code></strong>, <strong>Zhang,
+J.<code>*</code></strong> Impact of urbanization on soil microbial
+diversity and composition in the megacity of Shanghai. <strong><em>Land
+Degradation &amp; Development</em></strong> 33(2): 282-293 <a
+href="https://doi.org/10.1002/ldr.4145">doi:10.1002/ldr.4145</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1002/ldr.4145"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__" data-doi="10.1002/ldr.4145"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Tian, Z.<code>#</code>, Song, H.<code>#</code>, Wang, Y.<code>#</code>,
+Li, J., Maimaiti, M., Liu, Z., Zhang, H., <strong>Zhang,
+J.<code>*</code></strong> Wild Apples Are Not That Wild: Conservation
+Status and Potential Threats of <em>Malus sieversii</em> in the
+Mountains of Central Asia Biodiversity Hotspot.
+<strong><em>Diversity</em></strong> 14(6): 489 <a
+href="https://doi.org/10.3390/d14060489">doi:10.3390/d14060489</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.3390/d14060489"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__" data-doi="10.3390/d14060489"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Wang, X., Zhong, M., <strong>Zhang, J.</strong>, Si, X., Yang, S.,
+Jiang, J., Hu, J.<code>*</code>. Multidimensional amphibian diversity
+and community structure along a 2600 m elevational gradient on the
+eastern margin of the Qinghai-Tibetan Plateau. <strong><em>Zoological
+Research</em></strong> 43(1): 40-51 <a
+href="https://doi.org/10.24272/j.issn.2095-8137.2021.166">doi:10.24272/j.issn.2095-8137.2021.166</a>【Media/媒体报道：封面文章、<a
+href="https://www.cas.cn/syky/202112/t20211231_4820483.shtml">中国科学院</a>、<a
+href="https://m.chinanews.com/wap/detail/chs/zw/9645604.shtml">中国新闻网</a>】
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed"
+data-doi="10.24272/j.issn.2095-8137.2021.166"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.24272/j.issn.2095-8137.2021.166"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Liu, J., Xia, S., Zeng, D., Liu, C., Li, Y., Yang, W., Yang, B.,
+<strong>Zhang, J.<code>*</code></strong>, Slik, F., Lindenmayer, D. Age
+and spatial distribution of the world’s oldest trees.
+<strong><em>Conservation Biology</em></strong> 36(4): e13907 <a
+href="https://doi.org/10.1111/cobi.13907">doi:10.1111/cobi.13907</a>
+【Media/媒体报道：封面文章、<a
+href="https://www.nature.com/articles/d41586-022-00832-x">Nature</a>】
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1111/cobi.13907"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1111/cobi.13907" data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Guo, Q.<code>*</code>, Qian, H., <strong>Zhang,
+J.<code>*</code></strong> On the relationship between species diversity
+and range size. <strong><em>Journal of Biogeography</em></strong>,
+49(11): 1911-1919 <a
+href="https://doi.org/10.1111/jbi.14477">doi:10.1111/jbi.14477</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1111/jbi.14477"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__" data-doi="10.1111/jbi.14477"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Peng, S., <strong>Zhang, J.</strong>, Zhang, X., Li, Y., Liu, Y., Wang,
+Z.<code>*</code> Conservation of woody species in China under future
+climate and land-cover changes. <strong><em>Journal of Applied
+Ecology</em></strong>, 59(1): 141-152 <a
+href="https://doi.org/10.1111/1365-2664.14037">doi:10.1111/1365-2664.14037</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1111/1365-2664.14037"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1111/1365-2664.14037"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Peng, S., Hu, R., Velazco, S., Luo, Y., Lyu, T., Zhang, X.,
+<strong>Zhang, J.</strong>, Wang, Z.<code>*</code> Preserving the woody
+plant tree of life in China under future climate and land-cover changes.
+<strong><em>Proceedings of the Royal Society B: Biological
+Sciences</em></strong>, 289: 20221497 <a
+href="https://doi.org/10.1098/rspb.2022.1497">doi:10.1098/rspb.2022.1497</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1098/rspb.2022.1497"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1098/rspb.2022.1497"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Qian, H.<code>*</code>, <strong>Zhang, J.</strong>, Jiang, M. Global
+patterns of fern species diversity: An evaluation of fern data in GBIF.
+<strong><em>Plant Diversity</em></strong>, 44(2): 135-140 <a
+href="https://doi.org/10.1016/j.pld.2021.10.001">doi:10.1016/j.pld.2021.10.001</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1016/j.pld.2021.10.001"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1016/j.pld.2021.10.001"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Tang, J., <strong>Zhang, J.</strong>, Zhao, X., Wei, W., Hong, M., Zhou,
+H., Zhang, J., Zhang, Z.<code>*</code> The fate of giant panda and its
+sympatric mammals under future climate change. <strong><em>Biological
+Conservation</em></strong>, 274: 109715 <a
+href="https://doi.org/10.1016/j.biocon.2022.109715">doi:10.1016/j.biocon.2022.109715</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1016/j.biocon.2022.109715"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1016/j.biocon.2022.109715"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Liu, H., Liang, M., Yang, Q., <strong>Zhang, J.</strong>, Shen, G.,
+Zhang, Z., Wang, X. Responses of tree seedlings to understory filtering
+by the recalcitrant fern layer in a subtropical forest.
+<strong><em>Frontiers in Plant Science</em></strong>, <a
+href="https://doi.org/10.3389/fpls.2022.1033731">doi:10.3389/fpls.2022.1033731</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.3389/fpls.2022.1033731"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.3389/fpls.2022.1033731"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Lembrechts, J., van den Hoogen, J., Aalto, A., …, <strong>Zhang,
+J.</strong>, <strong>Zhang, Z.C.</strong>, …, Lenoir, J.<code>*</code>
+Global maps of soil temperature. <strong><em>Global Chang
+Biology</em></strong>, 28(9): 3110-3144 <a
+href="https://doi.org/10.1111/gcb.16060">doi:10.1111/gcb.16060</a> [Data
+available here: <a href="https://zenodo.org/record/4558732#.Yz40IXZByUn"
+class="uri">https://zenodo.org/record/4558732#.Yz40IXZByUn</a>]
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1111/gcb.16060"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__" data-doi="10.1111/gcb.16060"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Chen, B.J.W., Teng, S.N., Zheng, G., …, <strong>Zhang, J.</strong>, …,
+Xu, C.<code>*</code> Inferring plant–plant interactions using remote
+sensing. <strong><em>Journal of Ecology</em></strong> 110(10): 2268-2287
+<a
+href="https://doi.org/10.1111/1365-2745.13980">doi:10.1111/1365-2745.13980</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1111/1365-2745.13980"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1111/1365-2745.13980"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<p><br></p>
+<div class="row">
+<div class="col-md-9">
+<p><a href="Pictures/2022-2.jpg" id="id" class="class" height="300"><img
+src="Pictures/2022-2.jpg" /></a></p>
+</div>
+<div class="col-md-3">
+<p><a href="Pictures/2022-1.jpg" id="id" class="class" height="300"><img
+src="Pictures/2022-1.jpg" /></a></p>
+</div>
+</div>
+<p><br></p>
+<div id="section-5" class="section level4">
+<h4>2021</h4>
+<div class="row">
+<div class="col-md-10">
+<li>
+Song, H.<code>#</code>, Ordonez, A., Svenning, J-C., Qian, H., Yin, X.,
+Mao, L., Deng, T., <strong>Zhang, J.<code>*</code></strong> Regional
+disparity in extinction risk: comparison of disjunct plant genera
+between eastern Asia and eastern North America. <strong><em>Global
+Change Biology</em></strong> 27(9): 1904-1914 <a
+href="https://doi.org/10.1111/gcb.15525">doi:10.1111/gcb.15525</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1111/gcb.15525"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__" data-doi="10.1111/gcb.15525"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Liu, L.<code>#</code>, Zhu, K., Krause, S., Li, S., Wang,
+X.<code>#</code>, Zhang, Z.<code>#</code>, Shen, M.<code>#</code>, Yang,
+Q., Lian, J., Wang, X.<code>#</code>, Ye, W., <strong>Zhang,
+J.<code>*</code></strong> Changes in assembly processes of soil
+microbial communities during secondary succession in two subtropical
+forests. <strong><em>Soil Biology and Biochemistry</em></strong>
+154:108144 <a
+href="https://doi.org/10.1016/j.soilbio.2021.108144">doi:10.1016/j.soilbio.2021.108144</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1016/j.soilbio.2021.108144"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1016/j.soilbio.2021.108144"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Zhang, R.<code>#</code>, Zhang, Z.<code>#</code>, Shang, K., Zhao, M.,
+Kong, J., Wang, X.<code>#</code>, Wang, Y.<code>#</code>, Song,
+H.<code>#</code>, Zhang, O.<code>#</code>, Lv, X.<code>#</code>,
+<strong>Zhang, J.<code>*</code></strong> A taxonomic and phylogenetic
+perspective on plant community assembly along an elevational gradient in
+subtropical forests. <strong><em>Journal of Plant Ecology</em></strong>
+14(4):702-716 <a
+href="https://doi.org/10.1093/jpe/rtab026">doi:10.1093/jpe/rtab026</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1093/jpe/rtab026"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1093/jpe/rtab026" data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Wang, X.<code>#</code>, Svenning, J-C., Liu, J., Zhao, Z., Zhang, Z.,
+Feng, G., Si, X., <strong>Zhang, J.<code>*</code></strong> Regional
+effects of plant diversity and biotic homogenization in urban
+greenspace–the case of university campuses across China.
+<strong><em>Urban Forestry &amp; Urban Greening</em></strong> 62:127170
+<a
+href="https://doi.org/10.1016/j.ufug.2021.127170">doi:10.1016/j.ufug.2021.127170</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1016/j.ufug.2021.127170"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1016/j.ufug.2021.127170"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Wang, X.<code>#</code>, Liu, J., Liang, C., Zhao, Z., <strong>Feng,
+G.<code>*</code></strong>, <strong>Zhang, J.<code>*</code></strong>
+Biodiversity dataset of vascular plants and birds in Chinese urban
+greenspace. <strong><em>Ecological Research</em></strong> 36:755-761 <a
+href="https://doi.org/10.1111/1440-1703.12240">doi:10.1111/1440-1703.12240</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1111/1440-1703.12240"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1111/1440-1703.12240"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Mi, X., Feng, G., Hu, Y., <strong>Zhang, J.</strong>, Chen, L., Corlett,
+R.T., Hughes, A.C., Pimm, S., Schmid, B., Shi, S., Svenning, J-C. and
+Ma, K.<code>*</code> The global significance of biodiversity science in
+China: an overview. <strong><em>National Science Review</em></strong>
+8(7): nwab032 <a
+href="https://doi.org/10.1093/nsr/nwab032">doi:10.1093/nsr/nwab032</a>【Media/媒体报道：<a
+href="http://www.bjb.cas.cn/kjdt2016/202103/t20210322_5981289.htm">中国科学院</a>、<a
+href="https://mp.weixin.qq.com/s/2oXiCL8szqIk9Xkv3BPGBQ">国家科学评论</a>】
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1093/nsr/nwab032"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1093/nsr/nwab032" data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Liu, J.J., Zhao, Y.P., Si, X.F., Feng, G., Slik, F., <strong>Zhang,
+J.</strong> University campuses as valuable resources for urban
+biodiversity research and conservation. <strong><em>Urban Forestry &amp;
+Urban Greening</em></strong> 64(9): 127255 <a
+href="https://doi.org/10.1016/j.ufug.2021.127255">doi:10.1016/j.ufug.2021.127255</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1016/j.ufug.2021.127255"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1016/j.ufug.2021.127255"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Qian, H., Zhang, Y.D., <strong>Zhang, J.</strong>, Jin, Y., Deng, T.,
+Chen, S. A synthesis of botanical informatics for vascular plants in
+Africa. <strong><em>Ecological Informatics</em></strong> 64(9): 127255
+<a
+href="https://doi.org/10.1016/j.ecoinf.2021.101382">doi:10.1016/j.ecoinf.2021.101382</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1016/j.ecoinf.2021.101382"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1016/j.ecoinf.2021.101382"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Jensen, D.A.<code>#</code>, Rao, M.D., <strong>Zhang, J.</strong>, Gron,
+M., Tian, S., Ma, K.P., Svenning, J-C. The potential for using rare,
+native species in reforestation– A case study of yews (Taxaceae) in
+China. <strong><em>Forest Ecology and Management</em></strong>
+482:118816 <a
+href="https://doi.org/10.1016/j.foreco.2020.118816">doi:10.1016/j.foreco.2020.118816</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1016/j.foreco.2020.118816"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1016/j.foreco.2020.118816"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<p><br></p>
+<div class="row">
+<div class="col-md-6">
+<p><a href="Pictures/2021-1.png" id="id" class="class" height="300"><img
+src="Pictures/2021-1.png" /></a></p>
+</div>
+<div class="col-md-6">
+<p><a href="Pictures/2021-2.png" id="id" class="class" height="300"><img
+src="Pictures/2021-2.png" /></a></p>
+</div>
+</div>
+<p><br></p>
+<div id="section-6" class="section level4">
+<h4>2020</h4>
+<div class="row">
+<div class="col-md-10">
+<li>
+Feng, G., <strong>Zhang, J.<code>*</code></strong>, Girardello, M.,
+Pellissier, V., Svenning, J-C. Forest canopy height co-determines
+taxonomic and functional richness, but not functional dispersion of
+mammals and birds globally. <strong><em>Global Ecology and
+Biogeography</em></strong> 29(8):1350-1359 <a
+href="https://doi.org/10.1111/geb.13110">doi:10.1111/geb.13110</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1111/geb.13110"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__" data-doi="10.1111/geb.13110"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Liu, L.<code>#</code> and <strong>Zhang, J.<code>*</code></strong> 2020.
+Decoding the secret of species coexistence: a perspective from soil
+fungi. <strong><em>Science China Life Sciences</em></strong> 63:169-170
+<a
+href="https://doi.org/10.1007/s11427-019-1591-8">doi:10.1007/s11427-019-1591-8</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1007/s11427-019-1591-8"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1007/s11427-019-1591-8"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Lembrechts, J., Aalto, J., Ashcroft, M., …, <strong>Zhang, J.</strong>,
+<strong>Zhang, Z.C.</strong>, et al. SoilTemp: a global database of
+near-surface temperature. <strong><em>Global Chang Biology</em></strong>
+26(11):6616–6629 <a
+href="https://doi.org/10.1111/gcb.15123">doi:10.1111/gcb.15123</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1111/gcb.15123"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__" data-doi="10.1111/gcb.15123"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Qian, H., <strong>Zhang, J.</strong>, Sandel, B. and Jin, Y. 2020.
+Phylogenetic structure of angiosperm trees in local forest communities
+along latitudinal and elevational gradients in eastern North America.
+<strong><em>Ecography</em></strong> 43:419–430 <a
+href="https://doi.org/10.1111/ecog.04873">doi:10.1111/ecog.04873</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1111/ecog.04873"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1111/ecog.04873" data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Liu, L.<code>#</code>, Zhu, K., Wurzburger, N. and <strong>Zhang,
+J.<code>*</code></strong> Relationships between plant and soil microbial
+diversity vary across taxonomic groups and spatial scales.
+<strong><em>Ecosphere</em></strong> 11(1):e02999 <a
+href="https://doi.org/10.1002/ecs2.2999">doi:10.1002/ecs2.2999</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1002/ecs2.2999"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__" data-doi="10.1002/ecs2.2999"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Guo, W.Y.<code>*</code>, Serra-Diaz, J.M.<code>*</code>, Schrodt, F., …,
+<strong>Zhang, J.</strong>, …, Svenning, J.-C. Paleoclimate and current
+climate collectively shape the phylogenetic and functional diversity of
+trees worldwide. <strong><em>PREPRINT</em></strong> <a
+href="https://doi.org/10.1101/2020.06.02.128975">doi:10.1101/2020.06.02.128975</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1101/2020.06.02.128975"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1101/2020.06.02.128975"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<p><br></p>
+<div class="row">
+<div class="col-md-4">
+<p><a href="Pictures/2020-1.png" id="id" class="class" height="300"><img
+src="Pictures/2020-1.png" /></a></p>
+</div>
+<div class="col-md-4">
+<p><a href="Pictures/2020-2.png" id="id" class="class" height="300"><img
+src="Pictures/2020-2.png" /></a></p>
+</div>
+<div class="col-md-4">
+<p><a href="Pictures/2020-3.png" id="id" class="class" height="300"><img
+src="Pictures/2020-3.png" /></a></p>
+</div>
+</div>
+<p><br></p>
+<div id="section-7" class="section level4">
+<h4>2019</h4>
+<div class="row">
+<div class="col-md-10">
+<li>
+Wang, Y.Z.<code>#</code>, Pedersen, J., MacDonald, S.E., Nielsen,
+S.E.<code>*</code> and <strong>Zhang, J.<code>*</code></strong> 2019.
+Experimental test of assisted migration for conservation of locally
+range-restricted plants in Alberta, Canada. <strong><em>Global Ecology
+and Conservation</em></strong> 9(1):e00572 <a
+href="https://doi.org/10.1016/j.gecco.2019.e00572">doi:10.1016/j.gecco.2019.e00572</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1016/j.gecco.2019.e00572"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1016/j.gecco.2019.e00572"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Shen, G.C., Yan, E.R., Bar‑Massada, A., <strong>Zhang, J.</strong>, Liu,
+H.M., Wang, X.H. and Xu, M.S. 2019. Species with moderate intraspecific
+trait variability are locally abundant within an environmentally
+heterogeneous subtropical forest. <strong><em>Oecologia</em></strong>
+190(3):629-637 <a
+href="https://doi.org/10.1007/s00442-019-04437-6">doi:10.1007/s00442-019-04437-6</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1007/s00442-019-04437-6"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1007/s00442-019-04437-6"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+MacDonald, Z.G.<code>#</code>, Acorn, J.H., <strong>Zhang, J.</strong>
+and Nielsen, S.E. 2019. Perceptual Range, Targeting Ability, and Visual
+Habitat Detection by Greater Fritillary Butterflies <em>Speyeria
+cybele</em> (Lepidoptera: Nymphalidae) and <em>Speyeria atlantis</em>.
+<strong><em>Journal of Insect Science</em></strong> 19(4):1-10 <a
+href="https://doi.org/10.1093/jisesa/iez060">doi:
+10.1093/jisesa/iez060</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1093/jisesa/iez060"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1093/jisesa/iez060"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<p><br></p>
+<div class="row">
+<div class="col-md-4">
+<p><a href="Pictures/2019-1.png" id="id" class="class" height="300"><img
+src="Pictures/2019-1.png" /></a></p>
+</div>
+<div class="col-md-6">
+<p><a href="Pictures/2019-2.jpg" id="id" class="class" height="300"><img
+src="Pictures/2019-2.jpg" /></a></p>
+</div>
+</div>
+<p><br></p>
+<div id="section-8" class="section level4">
+<h4>2018</h4>
+<div class="row">
+<div class="col-md-10">
+<li>
+<strong>Zhang, J.<code>*</code></strong>, Qian, H., Girardello, M.,
+Pellissier, V., Nielsen, S.E. and Svenning, J.-C. 2018. Trophic
+interactions among vertebrate guilds and plants shape global patterns in
+species diversity. <strong><em>Proceedings of the Royal Society B:
+Biological Sciences</em></strong> 285:20180949. <a
+href="https://doi.org/10.1098/rspb.2018.0949">doi:10.1098/rspb.2018.0949</a>【Media/媒体报道：<a
+href="https://en.wikipedia.org/wiki/Trophic_cascade">Wikipedia
+维基百科</a>、<a
+href="https://news.sciencenet.cn/htmlnews/2018/8/416661.shtm">中国科学网</a>、<a
+href="https://www.guokr.com/article/443191/">果壳网</a>】
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1098/rspb.2018.0949"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1098/rspb.2018.0949"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Zhu, K., <strong>Zhang, J.</strong>, Niu, S.L., Chu, C.J. and Luo, Y.Q.
+2018. Limits to growth of forest biomass carbon sink under climate
+change. <strong><em>Nature Communications</em></strong> 9(1):2709 <a
+href="https://doi.org/10.1038/s41467-018-05132-5">doi:10.1038/s41467-018-05132-5</a>【Media/媒体报道：<a
+href="https://phys.org/news/2018-07-capacity-north-american-forests-sequester.html">Phys.org</a>、<a
+href="https://www.eurekalert.org/pub_releases/2018-07/uoc--nrc071118.php">EurekAlert!</a>、<a
+href="https://www.upi.com/Science_News/2018/07/13/Forest-growth-limited-over-next-60-years-study-finds/4931531486840/">UPI.com</a>、<a
+href="https://www.sciencedaily.com/releases/2018/07/180713093531.htm">Science
+Daily</a>、<a
+href="http://feedproxy.google.com/~r/YaleEnvironment360/~3/bnGUwDaGBkU/will-climate-change-upend-projections-of-future-forest-growth">Yale
+Environment 360</a>】
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1038/s41467-018-05132-5"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1038/s41467-018-05132-5"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Qian, H., <strong>Zhang, J.<code>*</code></strong> and Hawkins, B.A.
+2018. Mean family age of angiosperm tree communities and its climatic
+correlates along elevational and latitudinal gradients in eastern North
+America. <strong><em>Journal of Biogeography</em></strong> 45(1):259-268
+<a href="https://doi.org/10.1111/jbi.13108">doi:10.1111/jbi.13108</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1111/jbi.13108"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__" data-doi="10.1111/jbi.13108"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Bu, X.L., Gu, X.Y., Zhou, X.Q., Zhang, M.Y., Guo, Z.Y., <strong>Zhang,
+J.</strong>, Zhou, X.H., Chen, X.Y. and Wang, X.H. 2018. Extreme drought
+slightly decreased soil labile organic C and N contents and altered
+microbial community structure in a subtropical evergreen forest.
+<strong><em>Forest Ecology and Management</em></strong> 429:18-27 <a
+href="https://doi.org/10.1016/j.foreco.2018.06.036">doi:10.1016/j.foreco.2018.06.036</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1016/j.foreco.2018.06.036"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1016/j.foreco.2018.06.036"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<p><br></p>
+<div class="row">
+<div class="col-md-6">
+<p><a href="Pictures/2018-1.png" id="id" class="class" height="300"><img
+src="Pictures/2018-1.png" /></a></p>
+</div>
+<div class="col-md-6">
+<p><a href="Pictures/2018-2.png" id="id" class="class" height="300"><img
+src="Pictures/2018-2.png" /></a></p>
+</div>
+</div>
+<p><br></p>
+<div id="section-9" class="section level4">
+<h4>2017</h4>
+<div class="row">
+<div class="col-md-10">
+<li>
+<strong>Zhang, J.<code>*</code></strong>, Nielsen, S.E., Chen, Y.H.,
+Georges, D., Qin, Y.C., Wang, S., Svenning, J-C. and Thuiller, W. 2017.
+Extinction risk of North American seed plants elevated by climate and
+land-use change. <strong><em>Journal of Applied Ecology</em></strong>
+54:303-312 <a
+href="https://doi.org/10.1111/1365-2664.12701">doi:10.1111/1365-2664.12701</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1111/1365-2664.12701"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1111/1365-2664.12701"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Chen, Y.H., <strong>Zhang, J.</strong>, Jiang, J.P., Nielsen, S.E. and
+He, F.L. 2017. Assessing the effectiveness of China’s protected areas to
+conserve current and future amphibian diversity. <strong><em>Diversity
+and Distributions</em></strong> 23:146-157 <a
+href="https://doi.org/10.1111/ddi.12508">doi:10.1111/ddi.12508</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1111/ddi.12508"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__" data-doi="10.1111/ddi.12508"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Qian, H., Field, R., <strong>Zhang, J.</strong> and Zhang, Y.J. 2017.
+Does daily climate variation have an effect on species’ elevational
+range size? <strong><em>Journal of Biogeography</em></strong>
+44:2432-2436 <a
+href="https://doi.org/10.1111/jbi.13065">doi:10.1111/jbi.13065</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1111/jbi.13065"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__" data-doi="10.1111/jbi.13065"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Wang, Y.Y., <strong>Zhang, J.<code>*</code></strong>, LaMontagne, J.M.,
+Lin, F., Li, B.H., Ye, J., Yuan, Z.Q., Wang, X.G. and Hao,
+Z.Q.<code>*</code> 2017. Variation and synchrony of tree species mast
+seeding in an old-growth temperate forest. <strong><em>Journal of
+Vegetation Science</em></strong> 28:413-423 <a
+href="https://doi.org/10.1111/jvs.12494">doi:10.1111/jvs.12494</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1111/jvs.12494"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__" data-doi="10.1111/jvs.12494"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<p><br></p>
+<div class="row">
+<div class="col-md-6">
+<p><a href="Pictures/2017-1.png" id="id" class="class" height="300"><img
+src="Pictures/2017-1.png" /></a></p>
+</div>
+<div class="col-md-6">
+<p><a href="Pictures/2017-2.png" id="id" class="class" height="300"><img
+src="Pictures/2017-2.png" /></a></p>
+</div>
+</div>
+<p><br></p>
+<div id="section-10" class="section level4">
+<h4>2016</h4>
+<div class="row">
+<div class="col-md-10">
+<li>
+<strong>Zhang, J.<code>*</code></strong>, Nielsen, S.E., Mao, L.F.,
+Chen, S.B. and Svenning, J-C. 2016. Regional and historical factors
+supplement current climate in shaping global forest canopy height.
+<strong><em>Journal of Ecology</em></strong> 104:469-478 <a
+href="https://doi.org/10.1111/1365-2745.12510">doi:10.1111/1365-2745.12510</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1111/1365-2745.12510"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1111/1365-2745.12510"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+<strong>Zhang, J.<code>*</code></strong>, Hu, J.B.<code>*</code>, Lian,
+J.Y., Fan, Z.J., Ouyang, X. and Ye, W.H. 2016. Seeing the forest from
+drones: Testing the potential of lightweight UAVs as a tool for
+long-term forest monitoring. <strong><em>Biological
+Conservation</em></strong> 198:60-69 <a
+href="https://doi.org/10.1016/j.biocon.2016.03.027">doi:10.1016/j.biocon.2016.03.027</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1016/j.biocon.2016.03.027"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1016/j.biocon.2016.03.027"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Chai, S., <strong>Zhang, J.</strong>, Nixon, A. and Nielsen, S.E. 2016.
+Using Risk Assessment and Habitat Suitability Models to Prioritise
+Invasive Species for Management in a Changing Climate. <strong><em>PLoS
+One</em></strong> 11(10):e0165292 <a
+href="https://doi.org/10.1371/journal.pone.0165292">doi:10.1371/journal.pone.0165292</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1371/journal.pone.0165292"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1371/journal.pone.0165292"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Yang, Q.S., Shen, G.C., Liu, H.M., Wang, Z., Ma, Z., Fang, X.,
+<strong>Zhang, J.</strong> and Wang, X.H. 2016. Detangling the effects
+of environmental filtering and dispersal limitation on aggregated
+distributions of tree and shrub species: life stage matters.
+<strong><em>PLoS One</em></strong> 11(5):e0156326 <a
+href="https://doi.org/10.1371/journal.pone.0156326">doi:10.1371/journal.pone.0156326</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1371/journal.pone.0156326"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1371/journal.pone.0156326"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Ding, Y., Liu, G.F., Zang, R.G., <strong>Zhang, J.</strong>, Liu, X.H.
+and Huang, J.H. 2016. Distribution of vascular epiphytes along a
+tropical elevational gradient: disentangling the abiotic and biotic
+determinants. <strong><em>Scientific Reports</em></strong> 6:19706 <a
+href="https://doi.org/10.1038/srep19706">doi:10.1038/srep19706</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1038/srep19706"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__" data-doi="10.1038/srep19706"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Qian, H., Field, R., Zhang, J.L., <strong>Zhang, J.</strong> and Chen,
+S.B. 2016. Phylogenetic structure and ecological and evolutionary
+determinants of species richness for angiosperm trees in forest
+communities in China. <strong><em>Journal of Biogeography</em></strong>
+43:603-615 <a
+href="https://doi.org/10.1111/jbi.12639">doi:10.1111/jbi.12639</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1111/jbi.12639"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__" data-doi="10.1111/jbi.12639"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Qian, H. and <strong>Zhang, J.</strong> 2016. Are phylogenies derived
+from family-level supertrees robust for studies on macroecological
+patterns along environmental gradients? <strong><em>Journal of
+Systematics and Evolution</em></strong> 54:29-36 <a
+href="https://doi.org/10.1111/jse.12161">doi:10.1111/jse.12161</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1111/jse.12161"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__" data-doi="10.1111/jse.12161"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<p><br></p>
+<div class="row">
+<div class="col-md-6">
+<p><a href="Pictures/2016-1.png" id="id" class="class" height="300"><img
+src="Pictures/2016-1.png" /></a></p>
+</div>
+<div class="col-md-5">
+<p><a href="Pictures/2016-2.png" id="id" class="class" height="300"><img
+src="Pictures/2016-2.png" /></a></p>
+</div>
+</div>
+<p><br></p>
+<div id="section-11" class="section level4">
+<h4>2007–2015</h4>
+<div class="row">
+<div class="col-md-10">
+<li>
+<strong>Zhang, J.</strong>, Huang, S. and He, F.L.<code>*</code> 2015.
+Half-century evidence from western Canada shows forest dynamics are
+primarily driven by competition followed by climate.
+<strong><em>Proceedings of the National Academy of Sciences of
+USA</em></strong> 112:4009-1014 <a
+href="https://doi.org/10.1073/pnas.1420844112">doi:
+10.1073/pnas.1420844112</a>【Media/媒体报道：<a
+href="http://phys.org/news/2015-03-competition-trees-main-driver-forest.html">Phys.org</a>、<a
+href="https://www.ualberta.ca/folio/2015/03/competition-between-trees-the-main-driver-of-forest-change.html">Univ.
+of Alberta</a>】
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1073/pnas.1420844112"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1073/pnas.1420844112"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+He, F.L., Huang, S. and <strong>Zhang, J.</strong> 2015. Reply to Price
+et al.: An inconvenient truth about the long-term forest change in
+western Canada: competition, not climate, is the primary driving force.
+<strong><em>Proceedings of the National Academy of Sciences of
+USA</em></strong> E4341 <a
+href="https://doi.org/10.1073/pnas.1509592112">doi:10.1073/pnas.1509592112</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1073/pnas.1509592112"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1073/pnas.1509592112"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+<strong>Zhang, J.<code>*</code></strong>, Nielsen, S.E., Stolar, J.,
+Chen, Y.H. and Thuiller, W. 2015. Gains and losses of plant species and
+phylogenetic diversity for a northern high-latitude region.
+<strong><em>Diversity and Distributions</em></strong> 21:1441-1454 <a
+href="https://doi.org/10.1111/ddi.12365">doi:10.1111/ddi.12365</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1111/ddi.12365"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__" data-doi="10.1111/ddi.12365"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+<strong>Zhang, J.<code>*</code></strong> and Huang, X.L. 2015.
+Correspondence: China needs more monitoring apps.
+<strong><em>Nature</em></strong> 520:436 <a
+href="https://doi.org/10.1038/520436d">doi:10.1038/520436d</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1038/520436d"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__" data-doi="10.1038/520436d"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Chen, S.B., Ferry, J.W., Mao, L.F., <strong>Zhang, J.</strong>, Sa, R.,
+Zhou, K. and Gao, J.X. 2015. Spatial patterns and environmental
+correlates of bryophyte richness: sampling effort matters.
+<strong><em>Biodiversity and Conservation</em></strong> 3:593-607 <a
+href="https://doi.org/10.1007/s10531-014-0838-8">doi:10.1007/s10531-014-0838-8</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1007/s10531-014-0838-8"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1007/s10531-014-0838-8"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Qian, H., Wiens, J.J., <strong>Zhang, J.</strong> and Zhang, Y.J. 2015.
+Evolutionary and ecological causes of species richness patterns in North
+American angiosperm trees. <strong><em>Ecography</em></strong> 3:241-250
+<a href="https://doi.org/10.1111/ecog.00952">doi:10.1111/ecog.00952</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1111/ecog.00952"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1111/ecog.00952" data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+<strong>Zhang, J.<code>*</code></strong>, Huang, S., Hogg, T., Lieffers,
+V., Qin, Y. and He, F.L. 2014. Estimating spatial variation in Alberta
+forest biomass from a combination of forest inventory and remote sensing
+data. <strong><em>Biogeosciences</em></strong> 11:2793-2808 <a
+href="https://doi.org/10.5194/bg-11-2793-2014">doi:10.5194/bg-11-2793-2014</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.5194/bg-11-2793-2014"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.5194/bg-11-2793-2014"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+<strong>Zhang, J.<code>*</code></strong>, Nielsen, S., Grainger, T.N.,
+Webster, N. Kohler, M., Chipchar, T. and Farr, D. 2014. Sampling
+landscape-scale plant diversity and rarity: the importance of sampling
+time in species detectability. <strong><em>PLoS One</em></strong>
+9(4):e95334 <a
+href="https://doi.org/10.1371/journal.pone.0095334">doi:10.1371/journal.pone.0095334</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1371/journal.pone.0095334"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1371/journal.pone.0095334"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+<strong>Zhang, J.<code>*</code></strong>, Mayor, S. and He, F.L. 2014.
+Does disturbance regime change community assembly of vascular plant
+communities in the boreal forest? <strong><em>Journal of Plant
+Ecology</em></strong> 7:188-201 <a
+href="https://doi.org/10.1093/jpe/rtt068">doi:10.1093/jpe/rtt068</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1093/jpe/rtt068"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1093/jpe/rtt068" data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Qian, H. and <strong>Zhang, J.</strong> 2014. Using an updated
+time-calibrated family-level phylogeny of seed plants to test for
+non-random patterns of life forms across the phylogeny.
+<strong><em>Journal of Systematics and Evolution</em></strong> 4:423-430
+<a href="https://doi.org/10.1111/jse.12086">doi:10.1111/jse.12086</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1111/jse.12086"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__" data-doi="10.1111/jse.12086"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Huang, J.X., <strong>Zhang, J.</strong>, Bin, Y., Lian, J.Y., Shen, Y.,
+Cao, H., Ye, W.H. and Wu, L.F. 2014. Different relationships between
+temporal phylogenetic turnover and phylogenetic similarity in two
+forests were detected by a new null model. <strong><em>PLoS
+One</em></strong> 9(4):e95703 <a
+href="https://doi.org/10.1371/journal.pone.0095703">doi:10.1371/journal.pone.0095703</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1371/journal.pone.0095703"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1371/journal.pone.0095703"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Qian, H., Hao, Z.Q. and <strong>Zhang, J.</strong> 2014. Phylogenetic
+structure and phylogenetic diversity of angiosperm assemblages in
+forests along an elevational gradient in Changbaishan, China.
+<strong><em>Journal of Plant Ecology</em></strong> 7:154-165 <a
+href="https://doi.org/10.1093/jpe/rtt072">doi:10.1093/jpe/rtt072</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1093/jpe/rtt072"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1093/jpe/rtt072" data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+<strong>Zhang, J.<code>*</code></strong>, Kissling, W.D. and He, F.L.
+2013. Local forest structure, climate and human disturbance determine
+regional distribution of boreal bird species richness in Alberta,
+Canada. <strong><em>Journal of Biogeography</em></strong> 40:1131-1142
+<a href="https://doi.org/10.1111/jbi.12063">doi:10.1111/jbi.12063</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1111/jbi.12063"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__" data-doi="10.1111/jbi.12063"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Qian, H., Zhang, Y.J., <strong>Zhang, J.</strong> and Wang, X.L. 2013.
+Latitudinal gradients in phylogenetic relatedness of trees in North
+America. <strong><em>Global Ecology and Biogeography</em></strong>
+22:1183–1191 <a
+href="https://doi.org/10.1111/geb.12069">doi:10.1111/geb.12069</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1111/geb.12069"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__" data-doi="10.1111/geb.12069"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Bai, X.J., Queenborough, S.A., Wang, X.G., <strong>Zhang, J.</strong>,
+Yuan, Z.Q., Xing, D.L. and Hao, Z.Q. 2012. Effects of local biotic
+neighbors and habitat heterogeneity on tree and shrub seedling survival
+in an old-growth temperate forest. <strong><em>Oecologia</em></strong>
+170:755-765 <a
+href="https://doi.org/10.1007/s00442-012-2348-2">doi:10.1007/s00442-012-2348-2</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1007/s00442-012-2348-2"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1007/s00442-012-2348-2"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Li, B.H., Hao, Z.Q., Bin, Y., <strong>Zhang, J.</strong> and Wang, M.
+2012. Seed rain dynamics reveals strong dispersal limitation, different
+reproductive strategies and responses to climate in a temperate forest
+in northeast China. <strong><em>Journal of Vegetation
+Science</em></strong> 23:271-279 <a
+href="https://doi.org/10.1111/j.1654-1103.2011.01344.x">doi:10.1111/j.1654-1103.2011.01344.x</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1111/j.1654-1103.2011.01344.x"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1111/j.1654-1103.2011.01344.x"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+<strong>Zhang, J.</strong>, Song, B., Hao, Z.Q., Li, B.H., Ye, J. and
+Wang, X.G. 2010. Spatial patterns and associations of six congeneric
+species in an old-growth temperate forest. <strong><em>Acta
+Oecologica</em></strong> 36:29-38 <a
+href="https://doi.org/10.1016/j.actao.2009.09.005">doi:10.1016/j.actao.2009.09.005</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1016/j.actao.2009.09.005"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1016/j.actao.2009.09.005"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Wang, X.G., Ye, J., Li, B.H., <strong>Zhang, J.</strong>, Lin, F. and
+Hao, Z.Q. 2010. Spatial distributions of species in an old-growth
+temperate forest, northeastern China. <strong><em>Canadian Journal of
+Forest Research</em></strong> 40:1011-1019 <a
+href="https://doi.org/10.1139/X10-056">doi:10.1139/X10-056</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1139/X10-056"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__" data-doi="10.1139/X10-056"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+<strong>Zhang, J.</strong>, Hao, Z.Q., Song, B., Li, B.H., Ye, J. and
+Wang, X.G. 2009. Fine-scale species co-occurrence patterns in an
+old-growth temperate forest. <strong><em>Forest Ecology and
+Management</em></strong> 257:2115-2120 <a
+href="https://doi.org/10.1016/j.foreco.2009.02.016">doi:10.1016/j.foreco.2009.02.016</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1016/j.foreco.2009.02.016"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1016/j.foreco.2009.02.016"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+<strong>Zhang, J.</strong>, Hao, Z.Q., Sun, I.F., Song, B., Ye, J., Li,
+B.H. and Wang, X.G. 2009. Density dependence on tree survival in an
+old-growth temperate forest in northeastern China. <strong><em>Annals of
+Forest Science</em></strong> 66:204p1-9 <a
+href="https://doi.org/10.1051/forest/2008086">doi:10.1051/forest/2008086</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1051/forest/2008086"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1051/forest/2008086"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Wang, X.G., Hao, Z.Q., <strong>Zhang, J.</strong>, Lian, J.Y., Li, B.H.,
+Ye, J. and Yao, X.L. 2009. Tree size distributions in an old-growth
+temperate forest. <strong><em>Oikos</em></strong> 118:25-36 <a
+href="https://doi.org/10.1111/j.0030-1299.2008.16598.x">doi:10.1111/j.0030-1299.2008.16598.x</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1111/j.0030-1299.2008.16598.x"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1111/j.0030-1299.2008.16598.x"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Wang, X.G., Hao, Z.Q., Ye, J., <strong>Zhang, J.</strong>, Li, B.H. and
+Yao, X.L. 2008. Spatial variation of species diversity across scales in
+an old-growth temperate forest of China. <strong><em>Ecological
+Research</em></strong> 23:709-717 <a
+href="https://doi.org/10.1007/s11284-007-0430-8">doi:10.1007/s11284-007-0430-8</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1007/s11284-007-0430-8"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1007/s11284-007-0430-8"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Wang, X.G., Hao, Z.Q., Ye, J., <strong>Zhang, J.</strong>, Li, B.H. and
+Yao, X.L. 2008. Spatial pattern of diversity in an old-growth temperate
+forest in Northeastern China. <strong><em>Acta Oecologica</em></strong>
+33:345-354 <a
+href="https://doi.org/10.1016/j.actao.2008.01.005">doi:10.1016/j.actao.2008.01.005</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1016/j.actao.2008.01.005"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1016/j.actao.2008.01.005"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Song, P.F., Hao, Z.Q. and <strong>Zhang, J.</strong> 2008. Valuing
+Eco-Assets: A note on valuation methods. <strong><em>The International
+Journal of Sustainable Development and World Ecology</em></strong>
+15:512-517 <a
+href="https://doi.org/10.1080/13504500809469846">doi:10.1080/13504500809469846</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1080/13504500809469846"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1080/13504500809469846"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-10">
+<li>
+Hao, Z.Q., <strong>Zhang, J.</strong>, Song, B., Ye, J. and Li, B.H.
+2007. Vertical structure and spatial associations of dominant tree
+species in an old-growth temperate forest. <strong><em>Forest Ecology
+and Management</em></strong> 252:1-11 <a
+href="https://doi.org/10.1016/j.foreco.2007.06.026">doi:10.1016/j.foreco.2007.06.026</a>
+</div>
+<div class="col-md-2">
+<div class="altmetric-embed" data-doi="10.1016/j.foreco.2007.06.026"
+data-hide-no-mentions="true">
+
+</div>
+<p><span class="__dimensions_badge_embed__"
+data-doi="10.1016/j.foreco.2007.06.026"
+data-style="small_rectangle"></span></p>
+</div>
+</div>
+<p><br></p>
+<div class="row">
+<div class="col-md-6">
+<p><a href="Pictures/2015-1.png" id="id" class="class" height="300"><img
+src="Pictures/2015-1.png" /></a></p>
+</div>
+<div class="col-md-4">
+<p><a href="Pictures/2015-2.png" id="id" class="class" height="300"><img
+src="Pictures/2015-2.png" /></a></p>
+</div>
+</div>
+<hr>
+<div id="peer-reviewed-papers-in-chinese-journals-中文论文"
+class="section level3">
+<h3>Peer-reviewed Papers in Chinese Journals (中文论文)</h3>
+<ol reversed>
+<li>
+<strong>Zhang, J.</strong>, Sun, M., Song, K., Lai, L., Song,
+Y.C.<code>*</code> 2025. A Revised Classification of China’s Evergreen
+Broad-leaved Forests based on the Ecophysiognomic-Floristic Vegetation
+Classification System.
+基于生态外貌-植物区系分类系统的中国常绿阔叶林分类修订.
+<strong><em>Chinese Journal of Plant Ecology 植物生态学报</em></strong>
+44(?):?. (In Chinese) <a
+href="https://doi.org/10.17521/cjpe.2025.0143">doi:
+10.17521/cjpe.2025.0143</a>
+</li>
+<li>
+Wu, X., Zhang, M., Ge, S., Li, M., Da, L., Song, K., Shen, G.,
+<strong>Zhang, J.<code>*</code></strong>. 2025. Spatiotemporal dynamics
+of woody plant species diversity and aboveground biomass during
+near-nature forest reconstruction in Shanghai: A case study from the
+eco-island in Minhang District.
+上海近自然林重建过程中木本植物物种多样性与地上生物量的时空动态:
+以闵行区生态岛为例. <strong><em>Biodiversity Science
+生物多样性</em></strong> 33(4): 24444. (In Chinese) <a
+href="https://doi.org/10.17520/biods.2024444">doi:
+10.17520/biods.2024444</a> <span
+style="color:red;">【本科生第一作者】</span>
+</li>
+<li>
+<strong>Zhang, J.<code>*</code></strong>, Hao, Z. 2024. The neglected
+giant Tchen-Ngo Liou: The enlightenment of his dynamic geobotany theory
+to current studies in vegetation ecology and biodiversity.
+不该遗忘的刘慎谔：动态地植物学思想对当前植被生态学与生物多样性研究的启示.
+<strong><em>Chinese Journal of Applied Ecology
+应用生态学报</em></strong> 35(9): 2631-2638. (In Chinese) <a
+href="https://doi.org/10.13287/j.1001-9332.202409.034">doi:
+10.13287/j.1001-9332.202409.034</a>
+</li>
+<li>
+Li, M.<code>#</code>, Wu, X.<code>#</code>, Zhou, Y., Long, S., Zhang,
+M., Gu, H., Si, X., Yan, E., <strong>Zhang, J.<code>*</code></strong>.
+Elevational pattern of species range size of vascular plants in Changbai
+Mountain, China: A test of Rapoport’s rule.
+长白山维管植物海拔梯度上种域格局及Rapoport法则的检验.
+<strong><em>Chinese Journal of Applied Ecology
+应用生态学报</em></strong> 12: ???. (In Chinese) <a
+href="https://doi.org/10.13287/j.1001-9332.202400.000">doi:
+10.13287/j.1001-9332.202400.000</a> <span
+style="color:red;">【本科生第一作者】</span>
+</li>
+<li>
+Long, S., Zhang, B., Xia, Y., Fei, Y., Meng, Y., Lv, B., Song, Y.,
+Zheng, P., Song, Y., Guo, T., <strong>Zhang, J.</strong>, Li,
+S.<code>*</code>. 2024. Effects of diversity and temporal stability of
+native communities on the biomass of invasive species Solidago
+canadensis. 本地群落多样性和时间稳定性对加拿大一枝黄花生物量的影响.
+<strong><em>Biodiversity Science 生物多样性</em></strong> 32(11): 24263.
+(In Chinese) <a href="https://doi.org/10.17520/biods.2024263">doi:
+10.17520/biods.2024263</a> <span
+style="color:red;">【本科生第一作者】</span>
+</li>
+<li>
+<strong>Zhang, J.<code>*</code></strong>, Wang, Z., Che, J., Wang, Y.,
+Ma, K. 2023. Editoral. The neglected giant: Alfred Russel Wallace.
+编者按. 不该遗忘的华莱士. <strong><em>Biodiversity Science
+生物多样性</em></strong> 31(12): 23500. (In Chinese) <a
+href="https://doi.org/10.17520/biods.2023500">doi:
+10.17520/biods.2023500</a>
+</li>
+<li>
+Shang, X.<code>#</code>,<strong>Zhang, J.<code>*</code></strong>, Gao,
+H., Ku, W., Bi, Y., Li, X., Yan, E. 2023. Island area and climate
+jointly impact seed plant richness patterns across the Zhoushan
+Archipelago. 岛屿面积与气候共同影响舟山群岛种子植物丰富度格局.
+<strong><em>Biodiversity Science 生物多样性</em></strong> 31(12): 23392.
+(In Chinese) <a href="https://doi.org/10.17520/biods.2023392">doi:
+10.17520/biods.2023392</a>
+</li>
+<li>
+Shen, Z.H.<code>*</code>, <strong>Zhang, J.</strong> 2023. Editoral.
+Semi-humid evergreen broad-leaved forests: Characteristics and status of
+plant diversity. 编者按. 半湿润常绿阔叶林: 分布、结构与植物多样性特征.
+<strong><em>Biodiversity Science 生物多样性</em></strong> 31(11): 23436.
+(In Chinese) <a href="https://doi.org/10.17520/biods.2023436">doi:
+10.17520/biods.2023436</a>
+</li>
+<li>
+Wang, X., Mi, X., Wang, X., Jiang, M., Yang, T., <strong>Zhang,
+J.</strong>, Shen, Z.H.<code>*</code> 2023. Comparison on woody plant
+diversity of evergreen broad-leaved forest dynamics plots in
+mid-subtropical China.
+中国中亚热带常绿阔叶林动态监测样地群落木本植物多样性比较.
+<strong><em>Biodiversity Science 生物多样性</em></strong> 31(11):
+23296.(In Chinese) <a href="https://doi.org/10.17520/biods.2023296">doi:
+10.17520/biods.2023296</a>
+</li>
+<li>
+Wang, F.<code>#</code>, Lu, Y.<code>#</code>, Zhang, Z.<code>#</code>,
+…, <strong>Zhang, J.</strong><code>*</code> 2023. Altitudinal variations
+and seasonal dynamics of near-surface and soil temperatures in
+subtropical forests of Mt. Guanshan, Jiangxi Province, China.
+江西官山亚热带森林近地表和土壤温度的海拔梯度变化及其季节动态.
+<strong><em>Chinese Journal of Applied Ecology
+应用生态学报</em></strong> 34(5): 1161-1168. (In Chinese) <a
+href="https://doi.org/10.13287/j.1001-9332.202305.019">doi:
+10.13287/j.1001-9332.202305.019</a>
+</li>
+<li>
+Chen, X., Tu, Y., Dai, Z., …, <strong>Zhang, J.</strong>, <strong>Wang,
+J.</strong><code>*</code> 2023. Bryophytes diversity of Tianmushan
+National Nature Reserve, Zhejiang Province.
+浙江天目山国家级自然保护区苔藓植物多样性. <strong><em>Biodiversity
+Science 生物多样性</em></strong> 31(4): 22649. (In Chinese) <a
+href="https://doi.org/10.17520/biods.2022649">doi:
+10.17520/biods.2022649</a>
+</li>
+<li>
+<strong>Zhang, J.</strong>, Kong, H., Huang, X., Fu, S., Guo, L., Guo,
+Q., Lei, F., Lv, Z., Zhou, Y., <strong>Ma, K.</strong><code>*</code>
+2022. Thirty key questions for biodiversity science in China.
+中国生物多样性研究的30个核心问题. <strong><em>Biodiversity Science
+生物多样性</em></strong> 30(10): 22609. (In Chinese) <a
+href="https://doi.org/10.17520/biods.2022609">doi:
+10.17520/biods.2022609</a>
+</li>
+<li>
+Qian, H.<code>*</code>,<strong>Zhang, J.</strong>, Zhao,
+J.<code>#</code> 2022. How many known vascular plant species are there
+in the world? An integration of multiple global plant databases.
+世界上已知维管植物有多少种？基于多个全球植物数据库的整合.
+<strong><em>Biodiversity Science 生物多样性</em></strong> 30(7): 22254.
+(In Chinese) <a href="https://doi.org/10.17520/biods.2022254">doi:
+10.17520/biods.2022254</a>
+</li>
+<li>
+Yan, E.<code>*</code>, Si, X., <strong>Zhang, J.</strong>, Chen, X.
+2022. Edward O. Wilson and the Theory of Island Biogeography. E. O.
+威尔逊与岛屿生物地理学理论. <strong><em>Biodiversity Science
+生物多样性</em></strong> 30(1): 22024. (In Chinese) <a
+href="https://doi.org/10.17520/biods.2022024">doi:
+10.17520/biods.2022024</a>
+</li>
+<li>
+<strong>Zhang, J.<code>*</code></strong>, <strong>Huang,
+X.<code>*</code></strong>, Zhou, Y., Ma, K. 2021. Editorial:
+Biodiversity data papers: Standardizing and diversifying data sharing.
+编者按. 生物多样性数据论文: 规范化和多样化. <strong><em>Biodiversity
+Science 生物多样性</em></strong> 29(9):1147-1148. (In Chinese) <a
+href="https://doi.org/10.17520/biods.2021369">doi:
+10.17520/biods.2021369</a>
+</li>
+<li>
+Zhang, Z., Hu, J., Yang, Q., Lian, J., Li, B., Wang, X., Ye, W.,
+<strong>Zhang, J.<code>*</code></strong> 2021. An unmanned aerial
+vehicle visible light remote sensing image dataset of four forest
+dynamic plots in subtropical China.
+中国亚热带4个森林动态监测样地无人机可见光遥感影像数据集.
+<strong><em>Biodiversity Science 生物多样性</em></strong>
+29(9):1181-1185. (In Chinese) <a
+href="https://doi.org/10.17520/biods.2021299">doi:
+10.17520/biods.2021299</a>
+</li>
+<li>
+Mi, X.C., Feng, G., <strong>Zhang, J.</strong>, Hu, Y.B., Zhu, L. and
+Ma, K.P.<code>*</code> 2021. Review on Biodiversity Science in China.
+中国生物多样性科学研究进展评述. <strong><em>Bulletin of the Chinese
+Academy of Sciences 中国科学院院刊</em></strong> 36(4):384-398. (In
+Chinese) <a
+href="https://doi.org/10.16418/j.issn.1000-3045.20210307002">doi:
+10.16418/j.issn.1000-3045.20210307002</a>
+</li>
+<li>
+<strong>Zhang, J.</strong>, Song, K. and Song, Y.C.<code>*</code> 2020.
+History of French-Swiss School of phytosociology and its influences on
+modern vegetation ecology. 法瑞学派的发展历史及其对当代植被生态学的影响.
+<strong><em>Chinese Journal of Plant Ecology 植物生态学报</em></strong>
+44(7):699–714. (In Chinese) <a
+href="https://doi.org/10.17521/cjpe.2020.0054">doi:
+10.17521/cjpe.2020.0054</a>
+</li>
+<li>
+Kong, J.X., Zhang, Z.C. and <strong>Zhang, J.</strong> 2019.
+Classification and identification of plant species based on multi-source
+remote sensing data: Research progress and prospect.
+基于多源遥感数据的植物物种分类与识别：研究进展与展望.
+<strong><em>Biodiversity Science 生物多样性</em></strong> 27:796–812.
+(In Chinese) <a href="https://doi.org/10.17520/biods.2019197">doi:
+10.17520/biods.2019197</a>
+</li>
+<li>
+<strong>Zhang, J.<code>*</code></strong> 2019. From Simple to Complex
+and Vice Versa: the “Right” Way to Using Drones in Ecology?
+由简入繁，化繁为简：生态＋无人机的“正确”打开方式？ <strong><em>Tropical
+Geography 热带地理</em></strong> 39(4):479–481. (In Chinese) <a
+href="https://doi.org/10.13284/j.cnki.rddl.003151">doi:
+10.13284/j.cnki.rddl.003151</a>
+</li>
+<li>
+<strong>Zhang, J.<code>*</code></strong> and Huang, X.L. 2019.
+Biodiversity along elevational gradients: the commemoration of the 250th
+birthday of Alexander von Humboldt.
+生物多样性的海拔梯度格局——纪念亚历山大·冯·洪堡诞辰250周年.
+<strong><em>WUYI Science Journal 武夷科学</em></strong> 35(1):1–3. (In
+Chinese) <a
+href="https://doi.org/10.15914/%20j.cnki.wykx.2019.01.01">doi:
+10.15914/j.cnki.wykx.2019.01.01</a>
+</li>
+<li>
+Zhang, F.L., Wang, X., Zhang, O.K., Zhang, Z.C. and <strong>Zhang,
+J.<code>*</code></strong> 2019. The health status of ancient trees and
+their variations along an altitudinal gradient in the West Tianmu
+Mountain, Zhejiang province.
+浙江西天目山古树树干健康状况及其随海拔梯度变化规律. <strong><em>WUYI
+Science Journal 武夷科学</em></strong> 35(1):12–20. (In Chinese) <a
+href="https://doi.org/10.15914/j.cnki.wykx.2019.01.03">doi:
+10.15914/10.15914/j.cnki.wykx.2019.01.03</a>
+</li>
+<li>
+<strong>Zhang, J.</strong>. 2018. Book review in two textbooks of
+vegetation ecology and a short discussion in the importance of local
+study cases in ecology textbooks.
+两本《植被生态学》评介-兼谈本土案例对生态学教材的重要性.
+<strong><em>Biodiversity Science 生物多样性</em></strong> 26:651–653.
+(In Chinese) <a
+href="https://doi.org/10.17520/biods.2018160">doi:10.17520/biods.2018160</a>
+</li>
+<li>
+Tang, Z.Y., Jiang, W., <strong>Zhang, J.</strong> and Zhang, X.Y. 2018.
+Applications of satellite and air-borne remote sensing in biodiversity
+research and conservation. 航空航天遥感在物种多样性研究与保护中的应用.
+<strong><em>Biodiversity Science 生物多样性</em></strong> 26:807–818.
+(In Chinese) <a
+href="https://doi.org/10.17520/biods.2018079">doi:10.17520/biods.2018079</a>
+</li>
+<li>
+Zhang, F.L., Wang, X. and <strong>Zhang, J.<code>*</code></strong> 2018.
+Biodiversity information resources. II. Environmental data.
+生物多样性信息资源. II. 环境类型数据. <strong><em>Biodiversity Science
+生物多样性</em></strong> 26:53–65. (In Chinese) <a
+href="https://doi.org/10.17520/biods.2017189">doi:10.17520/biods.2017189</a>
+</li>
+<li>
+Hu, J.B. and <strong>Zhang, J.<code>*</code></strong>. 2018. Unmanned
+Aerial Vehicle remote sensing in ecology: Advances and prospects.
+无人机遥感在生态学中的应用; 研究进展与展望. <strong><em>ACTA ECOLOGICA
+SINICA 生态学报</em></strong> 38(1):20–30. (In Chinese) <a
+href="https://doi.org/10.5846/stxb201612092538">doi:10.5846/stxb201612092538</a>
+</li>
+<li>
+Wang, X., Zhang, F.L. and <strong>Zhang, J.<code>*</code></strong> 2017.
+Biodiversity information resources. I. Species distribution, catalogue,
+phylogeny, and life history traits. 生物多样性信息资源. I.
+物种分布、编目、系统发育与生活史性状. <strong><em>Biodiversity Science
+生物多样性</em></strong> 25:1223-1238. (In Chinese) <a
+href="https://doi.org/10.17520/biods.2017184">doi:10.17520/biods.2017184</a>
+</li>
+<li>
+<strong>Zhang, J.<code>*</code></strong> 2017. Biodiversity science and
+macroecology in the era of big data.
+大数据时代的生物多样性科学与宏生态学. <strong><em>Biodiversity Science
+生物多样性</em></strong> 25:355-363. (In Chinese) <a
+href="https://doi.org/10.17520/biods.2017037">doi:10.17520/biods.2017037</a>
+</li>
+<li>
+Sui, D.D., Wang, Y., Lian, J.Y., <strong>Zhang, J.</strong>, Hu, J.B.,
+Ouyang, X.J., Fan, Z.J., Cao, H.L. and Ye, W.H. 2017. Gap distribution
+patterns in the south subtropical evergreen broad-leaved forest of
+Dinghushan. 鼎湖山南亚热带常绿阔叶林林窗分布格局及其成因.
+<strong><em>Biodiversity Science 生物多样性</em></strong> 25:382-392.
+(In Chinese) <a
+href="https://doi.org/10.17520/biods.2017027">doi:10.17520/biods.2017027</a>
+</li>
+<li>
+<strong>Zhang, J.<code>*</code></strong>, Chen, S.B., Chen, B., Du,
+Y.J., Huang, X.L., Pan, X.B. and Zhang, Q. 2013. Citizen science:
+integrating scientific research, ecological conservation and public
+participation. 公众科学: 整合科学研究, 生态保护和公众参与.
+<strong><em>Biodiversity Science 生物多样性</em></strong> 21:738-749.
+(In Chinese) <a
+href="https://doi.org/10.3724/SP.J.1003.2013.12113">doi:10.3724/SP.J.1003.2013.12113</a>
+</li>
+<li>
+Bai, X.J., Li, B.H., <strong>Zhang, J.</strong>, Wang, L.W., Yuan, Z.Q.
+and Hao, Z.Q. 2010. Species compostion, structure, and spatial
+distribution of shrub species in broad-leaved Korean pine (<em>Pinus
+koraiensis</em>) mixed forest.
+长白山阔叶红松林灌木物种组成、结构和空间分布. <strong><em>Chinese
+Journal of Applied Ecology 应用生态学报</em></strong> 21:1899-1906. (In
+Chinese) <a
+href="https://doi.org/10.13287/j.1001-9332.2010.0306">doi:10.13287/j.1001-9332.2010.0306</a>
+</li>
+<li>
+<strong>Zhang, J.</strong>, Li, B.H., Bai, X.J., Yuan, Z.Q, Wang, X.G.,
+Ye, J. and Hao, Z.Q. 2009. Composition and interannual dynamics of tree
+seedlings in broad-leaved Korean Pine mixed forest in Changbai Mountain.
+长白山阔叶红松林乔木树种幼苗组成及其年际动态. <strong><em>Biodiversity
+Science 生物多样性</em></strong> 17:385-396. (In Chinese) <a
+href="https://doi.org/10.3724/SP.J.1003.2009.09102">doi:10.3724/SP.J.1003.2009.09102</a>
+</li>
+<li>
+<strong>Zhang, J.</strong>, Hao, Z.Q., Li, B.H., Ye, J., Wang, X.G. and
+Yao, X.L. 2008. Composition and seasonal dynamics of seed rain in
+Broad-leaved Korean pine mixed forest, Changbai Mountain. 长白山阔叶红松
+(<em>Pinus koraiensis</em>) 林种子雨组成及其季节动态. <strong><em>Acta
+Ecologica Sinica 生态学报</em></strong> 28:2445-2454. (In Chinese)
+</li>
+<li>
+Yao, X.L., Piao, Z.J., Li, B.H., <strong>Zhang, J.</strong>, Wang, X.G.,
+Ye, J. and Hao, Z.Q. 2008. Seed consumption of <em>Pinus koraiensis</em>
+by rodents and birds. 啮齿动物和鸟类对红松种子的消耗.
+<strong><em>Chinese Journal of Applied Ecology
+应用生态学报</em></strong> 19:1759-1763. (In Chinese) <a
+href="https://doi.org/10.13287/j.1001-9332.2008.0301">doi:10.13287/j.1001-9332.2008.0301</a>
+</li>
+<li>
+Wang, X.G., Hao, Z.Q., Ye, J., <strong>Zhang, J.</strong>, Li, B.H. and
+Yao, X.L. 2008. Relationships between species abundance and spatial
+distribution pattern of broad-leaved Korean pine (<em>Pinus
+koraiensis</em>) mixed forest in Changbai Mountain of China.
+长白山阔叶红松林物种多度和空间分布格局的关系. <strong><em>Chinese
+Journal of Ecology 生态学杂志</em></strong> 27:145-150. (In Chinese) <a
+href="https://doi.org/10.13292/j.1000-4890.2008.0061">doi:10.13292/j.1000-4890.2008.0061</a>
+</li>
+<li>
+Hao, Z.Q., <strong>Zhang, J.</strong>, Li, B.H., Ye, J., Wang, X.G. and
+Yao, X.L. 2008. Natural secondary poplar-birch forest in Changbai
+Mountain: species composition and community structure.
+长白山次生杨桦林样地: 物种组成与群落结构. <strong><em>Chinese Journal of
+Plant Ecology 植物生态学报</em></strong> 32:251-261. (In Chinese) <a
+href="https://doi.org/10.3773/j.issn.1005-264x.2008.02.003">doi:10.3773/j.issn.1005-264x.2008.02.003</a>
+</li>
+<li>
+Hao, Z.Q., Li, B.H., <strong>Zhang, J.</strong>, Wang, X.G., Ye, J. and
+Yao, X.L. 2008. Broad-leaved Korean pine (<em>Pinus koraiensis</em>)
+mixed forest plot in Changbaishan of China: Community composition and
+structure. 长白山阔叶红松林样地 (CBS): 群落组成与结构.
+<strong><em>Chinese Journal of Plant Ecology 植物生态学报</em></strong>
+32:238-250. (In Chinese) <a
+href="https://doi.org/10.3773/j.issn.1005-264x.2008.02.002">doi:10.3773/j.issn.1005-264x.2008.02.002</a>
+</li>
+<li>
+Li, B.H., <strong>Zhang, J.</strong>, Ye, J., Yao, X.L., Wang, X.G. and
+Hao, Z.Q. 2008. Diversity, Seasonal dynamics and Spatial distribution
+patterns of herbs in broad-leaved Korean pine (<em>Pinus
+koraiensis</em>) mixed forest in Changbai Mountain.
+长白山阔叶红松林草本植物多样性季节动态及空间分布格局.
+<strong><em>Chinese Journal of Applied Ecology
+应用生态学报</em></strong> 19:467-473. (In Chinese) <a
+href="https://doi.org/10.13287/j.1001-9332.2008.0144">doi:10.13287/j.1001-9332.2008.0144</a>
+</li>
+<li>
+<strong>Zhang, J.</strong>, Hao, Z.Q., Song, B., Ye, J., Li, B.H. and
+Yao, X.L. 2007. Spatial distribution patterns and associations of Korean
+pine (<em>Pinus koraiensis</em>) and <em>Tilia amurensis</em> in
+Broad-leaved Korean pine mixed forest in Changbai Mountain.
+长白山阔叶红松林中红松与紫椴的空间分布格局及其关联性.
+<strong><em>Chinese Journal of Applied Ecology
+应用生态学报</em></strong> 18:1681-1687. (In Chinese) <a
+href="https://doi.org/10.13287/j.1001-9332.2007.0307">doi:10.13287/j.1001-9332.2007.0307</a>
+</li>
+<li>
+Lin, F., Hao, Z.Q., Li, B.H., Ye, J., Dai, G.H., <strong>Zhang,
+J.</strong> and Ni, W.D. 2007. The relationship between the moss
+community characteristics and the regeneration in the dark coniferous
+forest of Changbai Mountain.
+长白山暗针叶林苔藓植物群落特征与林木更新的关系. <strong><em>Acta
+Ecologica Sinica 生态学报</em></strong> 27:1308-1314. (In Chinese)
+</li>
+</ol>
+<hr>
+</div>
+<div id="books-book-chapters-research-reports-and-others"
+class="section level3">
+<h3>Books, Book Chapters, Research Reports and Others</h3>
+<ol reversed>
+<li>
+<strong>Zhang, J.</strong>. 2022. 公众参与的力量：科学研究的“新”形式(The
+Power of Public Participation: A New Approach to Scientific Research).
+科学,74(5): 1-4. <a
+href="https://mp.weixin.qq.com/s/IerK4Jl0ngjmXNF5JuYVcw">全文链接</a>
+<li>
+<strong>Zhang, J.</strong>, Zhang, Z.C., Wang, Y.Z., Liu, X.Y., Song,
+H.J., Gao, Z.W., Wang, X., Zhang, R. 2020. Chinese version of Prof. Mark
+Vellend’s book <a
+href="https://press.princeton.edu/books/hardcover/9780691164847/the-theory-of-ecological-communities-mpb-57">“The
+Theory of Ecological Communities”</a>. Higher Education Press, Beijing.
+[张健, 张昭臣, 王宇卓, 刘翔宇, 宋厚娟, 高志文, 王昕, 张然. 2020. <a
+href="https://www.hep.com.cn/book/show/1e93a786-c8cd-413b-92e3-65b91110b7d9">生态群落理论(译著)</a>(原作者:
+Prof. Mark Vellend). 高等教育出版社, 北京.]
+<li>
+Göbel, C., Cappadonna, J.L., Newman, G.J., <strong>Zhang, J.</strong>,
+Vohland, K. 2017. More Than Just Networking for Citizen Science:
+Examining Core Roles of Practitioner Organizations. Analyzing the Role
+of Citizen Science in Modern Research. Edited by Luigi Ceccaroni and
+Jaume Piera. <a
+href="https://doi.org/10.4018/978-1-5225-0962-2.ch002">doi:10.4018/978-1-5225-0962-2.ch002</a>
+<li>
+Li,B.H., Wang, X.G., <strong>Zhang, J.</strong>, Bai, X.J., Ye, J. and
+Zhanqing Hao. 2010. Changbaishan Temperate Forest Dynamic Plots:
+Composition and Their Spatial Patterns. China Forestry Publishing House,
+Beijing. [李步杭, 王绪高, 张健, 白雪娇, 叶吉, 郝占庆. 2010.
+长白山温带森林：阔叶红松林及其次生杨桦林的物种组成与分布格局.
+中国林业出版社, 北京.]
+<li>
+<strong>Zhang, J.</strong>. 2013. Boreal Forests and Taiga. Biomes and
+Ecosystems: An Encyclopedia. Edited by Robert Warren Howarth &amp;
+Jacqueline Mohan. Salem Press.
+<li>
+Chai, S.L., Nixon, M., <strong>Zhang, J.</strong>, Nielsen, S.E. 2014.
+Predicting invasive plant response to climate change: Prioritization and
+mapping of new potential threats to Alberta’s biodiversity. Available
+at: <a href="http://www.emcla.ca/" class="uri">http://www.emcla.ca/</a>
+<li>
+Nielsen, S.E., Grainger, T.N., Webster, N., <strong>Zhang, J.</strong>,
+Farr, D., Chai, S.L., Cote, S., Kohler, M., &amp; Chipchar, T. 2013.
+Targeted rare plant surveys for the Lower Athabasca: A report on 2012
+activities. Available at: <a href="http://www.emcla.ca/"
+class="uri">http://www.emcla.ca/</a>
+</ol>
+<div class="row" align="center">
+<div class="col-md-5">
+<p><a href="Pictures/Book-1.jpg" id="id" class="class" height="300"><img
+src="Pictures/Book-1.jpg" /></a></p>
+</div>
+<div class="col-md-5">
+<p><a href="Pictures/Book-2.jpg" id="id" class="class" height="300"><img
+src="Pictures/Book-2.jpg" /></a></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<body>
+
+
+
+<hr>
+<center>
+Copyright © <a href="mailto:zhangjian@mail.sysu.edu.cn">Jian Zhang</a> 2016 –
+<script type="text/javascript">
+  document.write(new Date().getFullYear());
+</script>
+<div class="line-block">Created using <a href="https://bookdown.org/yihui/rmarkdown/rmarkdown-site.html">rmarkdown</a></div>
+</center>
+
+
+</body>
+</html>
+
+
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
